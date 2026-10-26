@@ -1,0 +1,947 @@
+{
+  "checked_at": "2026-10-26T19:40:29.017273+00:00",
+  "client_date": "2026-10-26",
+  "scope": "Disclosed fictional sample subscribers and sample conversation data, native WordPress/BuddyBoss only.",
+  "accounts": [
+    {
+      "id": 594,
+      "user_login": "muestra_auren_01",
+      "display_name": "Ana · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": null,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 595,
+      "user_login": "muestra_auren_02",
+      "display_name": "Diego · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 296,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 596,
+      "user_login": "muestra_auren_03",
+      "display_name": "Sofía · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 298,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 597,
+      "user_login": "muestra_auren_04",
+      "display_name": "Luis · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 300,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 598,
+      "user_login": "muestra_auren_05",
+      "display_name": "Valeria · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 302,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 599,
+      "user_login": "muestra_auren_06",
+      "display_name": "Mateo · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 304,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 600,
+      "user_login": "muestra_auren_07",
+      "display_name": "Camila · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 306,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 601,
+      "user_login": "muestra_auren_08",
+      "display_name": "Andrés · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 308,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 602,
+      "user_login": "muestra_auren_09",
+      "display_name": "Renata · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 311,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 603,
+      "user_login": "muestra_auren_10",
+      "display_name": "Jorge · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 315,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 604,
+      "user_login": "muestra_auren_11",
+      "display_name": "Daniela · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 317,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 605,
+      "user_login": "muestra_auren_12",
+      "display_name": "Emilio · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 319,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 606,
+      "user_login": "muestra_auren_13",
+      "display_name": "Mariana · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 321,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 607,
+      "user_login": "muestra_auren_14",
+      "display_name": "Pablo · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 323,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 608,
+      "user_login": "muestra_auren_15",
+      "display_name": "Fernanda · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 325,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 609,
+      "user_login": "muestra_auren_16",
+      "display_name": "Iván · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 327,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 610,
+      "user_login": "muestra_auren_17",
+      "display_name": "Lucía · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 329,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 611,
+      "user_login": "muestra_auren_18",
+      "display_name": "Nicolás · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 331,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 612,
+      "user_login": "muestra_auren_19",
+      "display_name": "Andrea · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 333,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 613,
+      "user_login": "muestra_auren_20",
+      "display_name": "Raúl · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 335,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 614,
+      "user_login": "muestra_auren_21",
+      "display_name": "Paola · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 337,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 615,
+      "user_login": "muestra_auren_22",
+      "display_name": "Gabriel · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 339,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 616,
+      "user_login": "muestra_auren_23",
+      "display_name": "Natalia · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 341,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 617,
+      "user_login": "muestra_auren_24",
+      "display_name": "Héctor · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 343,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 618,
+      "user_login": "muestra_auren_25",
+      "display_name": "Jimena · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 345,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 619,
+      "user_login": "muestra_auren_26",
+      "display_name": "Rodrigo · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 347,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 620,
+      "user_login": "muestra_auren_27",
+      "display_name": "Elena · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 349,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 621,
+      "user_login": "muestra_auren_28",
+      "display_name": "Alex · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 351,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 622,
+      "user_login": "muestra_auren_29",
+      "display_name": "Dani · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 353,
+      "xprofile_first_name_synced": true
+    },
+    {
+      "id": 623,
+      "user_login": "muestra_auren_30",
+      "display_name": "Sam · Usuario de muestra",
+      "roles": [
+        "subscriber"
+      ],
+      "is_privileged": false,
+      "biography_marked_sample": true,
+      "email_notification_sent": false,
+      "native_password_generated": true,
+      "change_id": 355,
+      "xprofile_first_name_synced": true
+    }
+  ],
+  "content": {
+    "memberships": [
+      {
+        "user_id": 594,
+        "group_id": 9,
+        "role": "member",
+        "change_id": 359
+      },
+      {
+        "user_id": 595,
+        "group_id": 10,
+        "role": "member",
+        "change_id": 360
+      },
+      {
+        "user_id": 596,
+        "group_id": 11,
+        "role": "member",
+        "change_id": 361
+      },
+      {
+        "user_id": 597,
+        "group_id": 12,
+        "role": "member",
+        "change_id": 362
+      },
+      {
+        "user_id": 598,
+        "group_id": 13,
+        "role": "member",
+        "change_id": 363
+      },
+      {
+        "user_id": 599,
+        "group_id": 14,
+        "role": "member",
+        "change_id": 364
+      },
+      {
+        "user_id": 600,
+        "group_id": 15,
+        "role": "member",
+        "change_id": 365
+      },
+      {
+        "user_id": 601,
+        "group_id": 9,
+        "role": "member",
+        "change_id": 366
+      },
+      {
+        "user_id": 602,
+        "group_id": 10,
+        "role": "member",
+        "change_id": 367
+      },
+      {
+        "user_id": 603,
+        "group_id": 11,
+        "role": "member",
+        "change_id": 368
+      },
+      {
+        "user_id": 604,
+        "group_id": 12,
+        "role": "member",
+        "change_id": 369
+      },
+      {
+        "user_id": 605,
+        "group_id": 13,
+        "role": "member",
+        "change_id": 370
+      },
+      {
+        "user_id": 606,
+        "group_id": 14,
+        "role": "member",
+        "change_id": 371
+      },
+      {
+        "user_id": 607,
+        "group_id": 15,
+        "role": "member",
+        "change_id": 372
+      },
+      {
+        "user_id": 608,
+        "group_id": 9,
+        "role": "member",
+        "change_id": 373
+      },
+      {
+        "user_id": 609,
+        "group_id": 10,
+        "role": "member",
+        "change_id": 374
+      },
+      {
+        "user_id": 610,
+        "group_id": 11,
+        "role": "member",
+        "change_id": 376
+      },
+      {
+        "user_id": 611,
+        "group_id": 12,
+        "role": "member",
+        "change_id": 377
+      },
+      {
+        "user_id": 612,
+        "group_id": 13,
+        "role": "member",
+        "change_id": 378
+      },
+      {
+        "user_id": 613,
+        "group_id": 14,
+        "role": "member",
+        "change_id": 379
+      },
+      {
+        "user_id": 614,
+        "group_id": 15,
+        "role": "member",
+        "change_id": 380
+      },
+      {
+        "user_id": 615,
+        "group_id": 9,
+        "role": "member",
+        "change_id": 381
+      },
+      {
+        "user_id": 616,
+        "group_id": 10,
+        "role": "member",
+        "change_id": 382
+      },
+      {
+        "user_id": 617,
+        "group_id": 11,
+        "role": "member",
+        "change_id": 383
+      },
+      {
+        "user_id": 618,
+        "group_id": 12,
+        "role": "member",
+        "change_id": 384
+      },
+      {
+        "user_id": 619,
+        "group_id": 13,
+        "role": "member",
+        "change_id": 385
+      },
+      {
+        "user_id": 620,
+        "group_id": 14,
+        "role": "member",
+        "change_id": 386
+      },
+      {
+        "user_id": 621,
+        "group_id": 15,
+        "role": "member",
+        "change_id": 387
+      },
+      {
+        "user_id": 622,
+        "group_id": 9,
+        "role": "member",
+        "change_id": 388
+      },
+      {
+        "user_id": 623,
+        "group_id": 10,
+        "role": "member",
+        "change_id": 389
+      }
+    ],
+    "threads": [
+      {
+        "id": 421,
+        "group_id": 9,
+        "user_id": 594,
+        "content": "[Conversación de muestra] Qué onda, comunidad cripto. Para romper el hielo: ¿qué revisas primero cuando aparece una noticia muy llamativa: la fuente, la fecha o el contexto? Dejo esta conversación de muestra para practicar cómo preguntar sin convertir un titular en una señal de compra.",
+        "change_id": 390
+      },
+      {
+        "id": 425,
+        "group_id": 10,
+        "user_id": 595,
+        "content": "[Conversación de muestra] Hola a todos. Conversación de muestra: antes de entender una estrategia de copy trading, ¿qué pregunta pondrías primero sobre la mesa? Podemos practicar con costos, drawdown, exposición o cómo detener la copia. No hace falta compartir capital ni datos de una cuenta.",
+        "change_id": 394
+      },
+      {
+        "id": 429,
+        "group_id": 11,
+        "user_id": 596,
+        "content": "[Conversación de muestra] Buenas, Forex Pro. Para empezar a platicar: ¿qué concepto te gustaría que explicáramos con un ejemplo sencillo: par de divisas, spread, comisión u horario de mercado? Este hilo es una conversación de muestra; las preguntas reales también son bienvenidas.",
+        "change_id": 398
+      },
+      {
+        "id": 433,
+        "group_id": 12,
+        "user_id": 597,
+        "content": "[Conversación de muestra] Hola, grupo de Acciones. Abrimos una conversación de muestra sobre cómo leer información de una empresa. ¿Qué término te gustaría entender primero: ingresos, utilidad, deuda o flujo de efectivo? La idea es aprender a leer, sin recomendar comprar una acción.",
+        "change_id": 402
+      },
+      {
+        "id": 437,
+        "group_id": 13,
+        "user_id": 598,
+        "content": "[Conversación de muestra] ¡Hola, Índices! Conversación de muestra para presentarnos y preguntar: ¿qué diferencia te gustaría aclarar entre un índice, una acción y un ETF? También se vale dejar solo una palabra que todavía suene enredada.",
+        "change_id": 406
+      },
+      {
+        "id": 441,
+        "group_id": 14,
+        "user_id": 599,
+        "content": "[Conversación de muestra] ¿Cómo va todo, Commodities Masters? Dejamos una conversación de muestra: cuando lees una noticia sobre oro, petróleo o materias primas, ¿qué dato comprobarías antes de sacar conclusiones? Podemos conversar sobre fecha, fuente y contexto, sin publicar precios como si fueran actuales.",
+        "change_id": 410
+      },
+      {
+        "id": 445,
+        "group_id": 15,
+        "user_id": 600,
+        "content": "[Conversación de muestra] ¡Buenas, Futuros! Este es un hilo de muestra para iniciar preguntas sobre conceptos. ¿Cuál te gustaría ver primero: contrato, vencimiento, margen o tamaño del contrato? No necesitas operar ni compartir una cuenta para participar.",
+        "change_id": 414
+      }
+    ],
+    "comments": [
+      {
+        "id": 422,
+        "parent_id": 421,
+        "user_id": 601,
+        "content": "[Comentario de muestra] Yo arrancaría por la fecha. Un pantallazo sin fecha puede confundir muchísimo. ¿Tú dónde buscarías la publicación original?",
+        "change_id": 391
+      },
+      {
+        "id": 423,
+        "parent_id": 421,
+        "user_id": 608,
+        "content": "[Comentario de muestra] Jajaja, los titulares en mayúsculas sí jalan la mirada. Me gustaría un ejemplo para distinguir una noticia de una opinión.",
+        "change_id": 392
+      },
+      {
+        "id": 424,
+        "parent_id": 421,
+        "user_id": 615,
+        "content": "[Comentario de muestra] Va una idea para el ejercicio: traer el enlace original y escribir qué dato sabemos y cuál todavía falta confirmar.",
+        "change_id": 393
+      },
+      {
+        "id": 426,
+        "parent_id": 425,
+        "user_id": 602,
+        "content": "[Comentario de muestra] Mi pregunta de ejemplo sería qué pasa cuando una estrategia pierde. El porcentaje de rendimiento solo no cuenta toda la historia.",
+        "change_id": 395
+      },
+      {
+        "id": 427,
+        "parent_id": 425,
+        "user_id": 609,
+        "content": "[Comentario de muestra] Por acá votamos por un ejemplo con números ficticios y costos separados, para entenderlo paso a paso.",
+        "change_id": 396
+      },
+      {
+        "id": 428,
+        "parent_id": 425,
+        "user_id": 616,
+        "content": "[Comentario de muestra] ¿Y si armamos un glosario de drawdown, margen y exposición? A veces la palabra complica más que la idea.",
+        "change_id": 397
+      },
+      {
+        "id": 430,
+        "parent_id": 429,
+        "user_id": 603,
+        "content": "[Comentario de muestra] Qué onda, yo elegiría spread y comisión. Como pregunta de ejemplo: ¿son el mismo costo o se calculan distinto?",
+        "change_id": 399
+      },
+      {
+        "id": 431,
+        "parent_id": 429,
+        "user_id": 610,
+        "content": "[Comentario de muestra] Me late lo de horarios. ¿Se puede explicar con una línea de tiempo sin recomendar una hora para operar?",
+        "change_id": 400
+      },
+      {
+        "id": 432,
+        "parent_id": 429,
+        "user_id": 617,
+        "content": "[Comentario de muestra] Un mini glosario estaría bueno. Una pregunta corta también cuenta; no hace falta escribir una tesis 😄.",
+        "change_id": 401
+      },
+      {
+        "id": 434,
+        "parent_id": 433,
+        "user_id": 604,
+        "content": "[Comentario de muestra] Para el ejercicio me gustaría empezar por ingresos y utilidad. Suenan parecidos, pero no cuentan lo mismo.",
+        "change_id": 403
+      },
+      {
+        "id": 435,
+        "parent_id": 433,
+        "user_id": 611,
+        "content": "[Comentario de muestra] ¿Podríamos usar un reporte ficticio? Así practicamos sin confundir un ejemplo con una recomendación.",
+        "change_id": 404
+      },
+      {
+        "id": 436,
+        "parent_id": 433,
+        "user_id": 618,
+        "content": "[Comentario de muestra] Va otra pregunta de muestra: ¿cómo ubicar la fecha del reporte y distinguir cifras trimestrales de anuales?",
+        "change_id": 405
+      },
+      {
+        "id": 438,
+        "parent_id": 437,
+        "user_id": 605,
+        "content": "[Comentario de muestra] ETF sería mi palabra para el ejemplo. Estaría bueno verlo con una comparación cotidiana, sin tecnicismos.",
+        "change_id": 407
+      },
+      {
+        "id": 439,
+        "parent_id": 437,
+        "user_id": 612,
+        "content": "[Comentario de muestra] Yo propondría explicar primero qué representa un índice. Luego ya vemos qué instrumentos lo siguen.",
+        "change_id": 408
+      },
+      {
+        "id": 440,
+        "parent_id": 437,
+        "user_id": 619,
+        "content": "[Comentario de muestra] Jajaja, el diccionario financiero a veces parece otro idioma. Un dibujito y un ejemplo ayudan un montón.",
+        "change_id": 409
+      },
+      {
+        "id": 442,
+        "parent_id": 441,
+        "user_id": 606,
+        "content": "[Comentario de muestra] En el ejemplo revisaría qué materia prima es y a qué fecha corresponde el dato. No todo lo que se comparte es de hoy.",
+        "change_id": 411
+      },
+      {
+        "id": 443,
+        "parent_id": 441,
+        "user_id": 613,
+        "content": "[Comentario de muestra] Me gustaría entender qué significa que una noticia hable de oferta o de demanda. Una explicación simple estaría genial.",
+        "change_id": 412
+      },
+      {
+        "id": 444,
+        "parent_id": 441,
+        "user_id": 620,
+        "content": "[Comentario de muestra] Buena dinámica: separar el dato comprobable de la interpretación. ¿Qué pregunta agregarías tú?",
+        "change_id": 413
+      },
+      {
+        "id": 446,
+        "parent_id": 445,
+        "user_id": 607,
+        "content": "[Comentario de muestra] Vencimiento sería mi primera pregunta de ejemplo. ¿Qué cambia cuando un contrato se acerca a esa fecha?",
+        "change_id": 415
+      },
+      {
+        "id": 447,
+        "parent_id": 445,
+        "user_id": 614,
+        "content": "[Comentario de muestra] Por aquí propongo tamaño del contrato. Un ejemplo ficticio puede ayudar a entender por qué importa antes de pensar en resultados.",
+        "change_id": 416
+      },
+      {
+        "id": 448,
+        "parent_id": 445,
+        "user_id": 621,
+        "content": "[Comentario de muestra] Saludos a todos. Estaría bueno que cada explicación terminara con una pregunta cortita para comprobar si la entendimos.",
+        "change_id": 417
+      }
+    ],
+    "likes": [
+      {
+        "activity_id": 421,
+        "user_id": 601,
+        "change_id": 418
+      },
+      {
+        "activity_id": 425,
+        "user_id": 602,
+        "change_id": 419
+      },
+      {
+        "activity_id": 429,
+        "user_id": 603,
+        "change_id": 420
+      },
+      {
+        "activity_id": 433,
+        "user_id": 604,
+        "change_id": 421
+      },
+      {
+        "activity_id": 437,
+        "user_id": 605,
+        "change_id": 422
+      },
+      {
+        "activity_id": 441,
+        "user_id": 606,
+        "change_id": 423
+      },
+      {
+        "activity_id": 445,
+        "user_id": 607,
+        "change_id": 424
+      }
+    ],
+    "blog_comments": [
+      {
+        "id": 12,
+        "post_id": 1528,
+        "user_id": 622,
+        "author": "Dani · Usuario de muestra",
+        "content": "[Comentario de muestra] ¡Hola! Como pregunta de ejemplo para empezar: ¿cuál sería la primera clase para quien todavía no conoce los términos de trading? Una ruta cortita ayuda a dar el primer paso.",
+        "change_id": 425
+      },
+      {
+        "id": 13,
+        "post_id": 1529,
+        "user_id": 623,
+        "author": "Sam · Usuario de muestra",
+        "content": "[Comentario de muestra] Una duda de muestra: ¿qué decisiones conserva la persona que copia y cuáles ejecuta la estrategia? Estaría bueno explicarlo con un caso ficticio, sin usar una cuenta real.",
+        "change_id": 426
+      },
+      {
+        "id": 14,
+        "post_id": 1530,
+        "user_id": 608,
+        "author": "Fernanda · Usuario de muestra",
+        "content": "[Comentario de muestra] Pregunta de muestra para entender el funcionamiento: ¿dónde se consultan las condiciones, los canales de soporte y la explicación de la relación entre academia y bróker? Tener esa información a mano ayuda a revisar el proyecto.",
+        "change_id": 427
+      },
+      {
+        "id": 15,
+        "post_id": 1531,
+        "user_id": 609,
+        "author": "Iván · Usuario de muestra",
+        "content": "[Comentario de muestra] Para este ejemplo, la pregunta sería qué entidad atiende una cuenta y cómo comprobar su licencia en la fuente oficial. Un nombre comercial no siempre explica por sí solo las condiciones que aplican.",
+        "change_id": 428
+      },
+      {
+        "id": 16,
+        "post_id": 1532,
+        "user_id": 610,
+        "author": "Lucía · Usuario de muestra",
+        "content": "[Comentario de muestra] Qué onda. Como ejercicio de muestra: ¿podemos comparar un mínimo técnico con un presupuesto ficticio, separando gastos esenciales y dinero destinado a aprender? La diferencia merece un ejemplo sencillo.",
+        "change_id": 429
+      },
+      {
+        "id": 17,
+        "post_id": 1533,
+        "user_id": 611,
+        "author": "Nicolás · Usuario de muestra",
+        "content": "[Comentario de muestra] Una pregunta de ejemplo: ¿cómo leeríamos un rendimiento junto con sus pérdidas, costos y drawdown? Un escenario ficticio con un mes positivo y otro negativo podría aclararlo.",
+        "change_id": 430
+      },
+      {
+        "id": 18,
+        "post_id": 1534,
+        "user_id": 612,
+        "author": "Andrea · Usuario de muestra",
+        "content": "[Comentario de muestra] Hola, dejo una duda de muestra: ¿qué diferencia hay entre saldo, equity y margen libre cuando se explica un retiro? Un ejemplo con números ficticios puede ayudar, sin compartir datos de cuentas.",
+        "change_id": 431
+      },
+      {
+        "id": 19,
+        "post_id": 1535,
+        "user_id": 613,
+        "author": "Raúl · Usuario de muestra",
+        "content": "[Comentario de muestra] ¿Armamos una comparación de muestra por tiempo de estudio y decisiones que toma cada persona? Manual, algoritmos y copy trading pueden plantear preguntas distintas; entenderlas antes de elegir sería útil.",
+        "change_id": 432
+      },
+      {
+        "id": 20,
+        "post_id": 579,
+        "user_id": 614,
+        "author": "Paola · Usuario de muestra",
+        "content": "[Comentario de muestra] Esta es una pregunta de muestra sobre una nota fechada el 9 de julio de 2025. Para hablar de la situación actual habría que consultar fuentes oficiales vigentes; el plazo mencionado en esta entrada no debe tomarse como actual. ¿Qué documento revisarías para actualizar el contexto?",
+        "change_id": 433
+      }
+    ],
+    "forum_topics": [],
+    "forum_replies": [],
+    "updated_at": "2026-10-26T19:23:32.112683+00:00"
+  },
+  "verification": {
+    "verified_from_app_member_account": true,
+    "sample_members_visible": 30,
+    "all_app_author_names_marked": true,
+    "group_threads_visible": 7,
+    "group_comments_visible": 21,
+    "sample_only_reactions_visible": true,
+    "native_profile_label_visible": true,
+    "content_mutations_during_verification": false,
+    "accounts_verified": 30,
+    "blog_comments_verified": 9,
+    "no_privileged_sample_roles": true,
+    "blog_comments_attached_to_registered_sample_profiles": true,
+    "verification_session_logged_out": true
+  },
+  "application_code_modified": false,
+  "plugins_installed": false,
+  "new_xprofile_fields_added": false,
+  "native_user_notifications_requested": false,
+  "native_generation_note": "Passwords were generated by WordPress; explicit password setting was rejected by the connector. No generated values returned.",
+  "forum_publication_complete": false,
+  "password_values_stored_in_artifacts": false
+}

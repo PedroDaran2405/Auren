@@ -1,0 +1,134 @@
+{
+  "status": "prepared_not_published",
+  "topics": [
+    {
+      "forum_id": 710,
+      "author_user_id": 594,
+      "title": "Noticias cripto: fecha, fuente y contexto · Muestra",
+      "content": "[Conversación de muestra] Qué onda, comunidad cripto. Para romper el hielo: ¿qué revisas primero cuando aparece una noticia muy llamativa: la fuente, la fecha o el contexto? Dejo esta conversación de muestra para practicar cómo preguntar sin convertir un titular en una señal de compra.",
+      "replies": [
+        {
+          "author_user_id": 601,
+          "content": "[Respuesta de muestra] Yo arrancaría por la fecha. Un pantallazo sin fecha puede confundir muchísimo. ¿Tú dónde buscarías la publicación original?"
+        },
+        {
+          "author_user_id": 608,
+          "content": "[Respuesta de muestra] Jajaja, los titulares en mayúsculas sí jalan la mirada. Me gustaría un ejemplo para distinguir una noticia de una opinión."
+        }
+      ]
+    },
+    {
+      "forum_id": 718,
+      "author_user_id": 595,
+      "title": "Preguntas para entender una estrategia de copia · Muestra",
+      "content": "[Conversación de muestra] Hola a todos. Conversación de muestra: antes de entender una estrategia de copy trading, ¿qué pregunta pondrías primero sobre la mesa? Podemos practicar con costos, drawdown, exposición o cómo detener la copia. No hace falta compartir capital ni datos de una cuenta.",
+      "replies": [
+        {
+          "author_user_id": 602,
+          "content": "[Respuesta de muestra] Mi pregunta de ejemplo sería qué pasa cuando una estrategia pierde. El porcentaje de rendimiento solo no cuenta toda la historia."
+        },
+        {
+          "author_user_id": 609,
+          "content": "[Respuesta de muestra] Por acá votamos por un ejemplo con números ficticios y costos separados, para entenderlo paso a paso."
+        }
+      ]
+    },
+    {
+      "forum_id": 720,
+      "author_user_id": 596,
+      "title": "Pares, spread y horarios: mini glosario · Muestra",
+      "content": "[Conversación de muestra] Buenas, Forex Pro. Para empezar a platicar: ¿qué concepto te gustaría que explicáramos con un ejemplo sencillo: par de divisas, spread, comisión u horario de mercado? Este hilo es una conversación de muestra; las preguntas reales también son bienvenidas.",
+      "replies": [
+        {
+          "author_user_id": 603,
+          "content": "[Respuesta de muestra] Qué onda, yo elegiría spread y comisión. Como pregunta de ejemplo: ¿son el mismo costo o se calculan distinto?"
+        },
+        {
+          "author_user_id": 610,
+          "content": "[Respuesta de muestra] Me late lo de horarios. ¿Se puede explicar con una línea de tiempo sin recomendar una hora para operar?"
+        }
+      ]
+    },
+    {
+      "forum_id": 731,
+      "author_user_id": 597,
+      "title": "Cómo empezar a leer información de una empresa · Muestra",
+      "content": "[Conversación de muestra] Hola, grupo de Acciones. Abrimos una conversación de muestra sobre cómo leer información de una empresa. ¿Qué término te gustaría entender primero: ingresos, utilidad, deuda o flujo de efectivo? La idea es aprender a leer, sin recomendar comprar una acción.",
+      "replies": [
+        {
+          "author_user_id": 604,
+          "content": "[Respuesta de muestra] Para el ejercicio me gustaría empezar por ingresos y utilidad. Suenan parecidos, pero no cuentan lo mismo."
+        },
+        {
+          "author_user_id": 611,
+          "content": "[Respuesta de muestra] ¿Podríamos usar un reporte ficticio? Así practicamos sin confundir un ejemplo con una recomendación."
+        }
+      ]
+    },
+    {
+      "forum_id": 724,
+      "author_user_id": 598,
+      "title": "Índice, acción y ETF: dudas para empezar · Muestra",
+      "content": "[Conversación de muestra] ¡Hola, Índices! Conversación de muestra para presentarnos y preguntar: ¿qué diferencia te gustaría aclarar entre un índice, una acción y un ETF? También se vale dejar solo una palabra que todavía suene enredada.",
+      "replies": [
+        {
+          "author_user_id": 605,
+          "content": "[Respuesta de muestra] ETF sería mi palabra para el ejemplo. Estaría bueno verlo con una comparación cotidiana, sin tecnicismos."
+        },
+        {
+          "author_user_id": 612,
+          "content": "[Respuesta de muestra] Yo propondría explicar primero qué representa un índice. Luego ya vemos qué instrumentos lo siguen."
+        }
+      ]
+    },
+    {
+      "forum_id": 722,
+      "author_user_id": 599,
+      "title": "Materias primas: leer noticias con contexto · Muestra",
+      "content": "[Conversación de muestra] ¿Cómo va todo, Commodities Masters? Dejamos una conversación de muestra: cuando lees una noticia sobre oro, petróleo o materias primas, ¿qué dato comprobarías antes de sacar conclusiones? Podemos conversar sobre fecha, fuente y contexto, sin publicar precios como si fueran actuales.",
+      "replies": [
+        {
+          "author_user_id": 606,
+          "content": "[Respuesta de muestra] En el ejemplo revisaría qué materia prima es y a qué fecha corresponde el dato. No todo lo que se comparte es de hoy."
+        },
+        {
+          "author_user_id": 613,
+          "content": "[Respuesta de muestra] Me gustaría entender qué significa que una noticia hable de oferta o de demanda. Una explicación simple estaría genial."
+        }
+      ]
+    },
+    {
+      "forum_id": 726,
+      "author_user_id": 600,
+      "title": "Contrato, vencimiento y margen sin tecnicismos · Muestra",
+      "content": "[Conversación de muestra] ¡Buenas, Futuros! Este es un hilo de muestra para iniciar preguntas sobre conceptos. ¿Cuál te gustaría ver primero: contrato, vencimiento, margen o tamaño del contrato? No necesitas operar ni compartir una cuenta para participar.",
+      "replies": [
+        {
+          "author_user_id": 607,
+          "content": "[Respuesta de muestra] Vencimiento sería mi primera pregunta de ejemplo. ¿Qué cambia cuando un contrato se acerca a esa fecha?"
+        },
+        {
+          "author_user_id": 614,
+          "content": "[Respuesta de muestra] Por aquí propongo tamaño del contrato. Un ejemplo ficticio puede ayudar a entender por qué importa antes de pensar en resultados."
+        }
+      ]
+    },
+    {
+      "forum_id": 735,
+      "author_user_id": 622,
+      "title": "Hola, comunidad: una pregunta para empezar · Muestra",
+      "content": "[Conversación de muestra] ¡Hola! Este hilo es un ejemplo de presentación. Se puede usar un apodo, saludar y contar qué concepto te gustaría entender primero, sin compartir datos personales. ¿Qué palabra te gustaría que explicáramos con un ejemplo sencillo?",
+      "replies": [
+        {
+          "author_user_id": 623,
+          "content": "[Respuesta de muestra] Qué onda, comunidad. Propongo empezar por un glosario chiquito: una palabra y una explicación sencilla a la vez."
+        },
+        {
+          "author_user_id": 615,
+          "content": "[Respuesta de muestra] ¡Saludos! También se vale preguntar algo básico. La idea del ejemplo es mostrar cómo iniciar una conversación sin presión."
+        }
+      ]
+    }
+  ],
+  "auth_requirement": "Native BuddyBoss publishing as the disclosed sample users; known passwords/authentication not yet available through the current connector permissions."
+}

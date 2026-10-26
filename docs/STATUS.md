@@ -2,6 +2,10 @@
 
 Versión **0.7.0**, en **https://www.aurenfx.com/?auren_app=1**. La entrega añade el diseño inspirado en los conceptos, marca original y gamificación nativa compartida con el encabezado web. Ver [GAMIFICATION](GAMIFICATION.md) para edición de niveles, auditoría y límites de contenido.
 
+## Datos de comunidad de muestra · 26 de octubre de 2026
+
+Treinta Suscriptores etiquetados en usuario, nombre visible y biografía; treinta incorporaciones a grupos públicos, siete hilos de muestra, veintiuna respuestas, siete reacciones a hilos de muestra y nueve comentarios de blog. Verificado desde una cuenta de alumno en la API de la app y en WordPress. Sin cambios de código ni plugins para esta tarea. Los ocho temas/dieciséis respuestas de foro están preparados pero no publicados: falta habilitar en Cowboy el permiso para establecer credenciales conocidas de esas cuentas. Ver [SAMPLE_COMMUNITY](SAMPLE_COMMUNITY.md) y su manifiesto de IDs para continuidad/reversión selectiva.
+
 ## Grupos y foros · 0.7.0
 
 Actividad / Grupos / Foros dentro de Comunidad, accesos desde Inicio, detalle de grupos con foros/actividad/miembros, categorías y discusiones, envío de temas/respuestas y solicitudes de membresía. Navegación de regreso fija y listas preparadas en memoria privada, con detalles sujetos a autorización actual. Se retira Tu Academia y la marca repetida de bienvenida. Lecturas remotas verificadas con cuenta de alumno: siete grupos y ocho foros raíz, grupo/miembros/tema/respuestas originales; sin publicaciones o solicitudes de prueba en el sitio. Ver [GROUPS_AND_FORUMS](GROUPS_AND_FORUMS.md) para cobertura y funciones pendientes; no se declara equivalencia completa con BuddyBoss.
