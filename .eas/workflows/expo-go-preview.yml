@@ -6,6 +6,10 @@ name: Vista previa en Expo Go
 on:
   workflow_dispatch: {}
 
+defaults:
+  tools:
+    node: 24.19.0
+
 jobs:
   publish:
     name: Publicar para Expo Go
@@ -21,4 +25,4 @@ jobs:
         run: npm ci --no-audit
       - name: Publicar
         working_directory: ./apps/mobile
-        run: npx --yes eas-cli@25.3.0 update --branch expo-go --environment preview --message "Vista previa para Expo Go" --non-interactive
+        run: npx --yes eas-cli@25.3.0 update --channel expo-go --environment preview --message "Vista previa para Expo Go" --non-interactive
