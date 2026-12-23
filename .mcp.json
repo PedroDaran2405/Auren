@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "www-aurenfx-com": {
+      "type": "http",
+      "url": "https://www.aurenfx.com/wp-json/cowboy-mcp/v1/endpoint"
+    }
+  }
+}
