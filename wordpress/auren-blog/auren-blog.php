@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Auren Blog
  * Description: Diseño del blog (portada, categorías y artículos) sobre las entradas normales de WordPress. Los textos se editan en Entradas; el SEO, en Rank Math.
- * Version: 1.0.5
+ * Version: 1.1.0
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
-define('AUREN_BLOG_VERSION','1.0.5');
+define('AUREN_BLOG_VERSION','1.1.0');
 
 function auren_blog_is_list() { return is_home() || is_category() || is_tag() || (is_author() && !function_exists('bp_is_user')) || is_date(); }
 function auren_blog_is_post() { return is_singular('post'); }
@@ -128,6 +128,8 @@ function auren_blog_toc($html) {
 add_filter('comments_array',static function($list) { return auren_blog_is_post() ? array_values(array_filter($list,static fn($c)=>$c->comment_type==='comment' && !str_contains($c->comment_content,'[Comentario de muestra') && !str_contains($c->comment_author,'Usuario de muestra'))) : $list; });
 
 add_filter('comments_template',static fn($f)=>auren_blog_is_post() ? __DIR__.'/plantillas/comentarios.php' : $f,99);
+
+require __DIR__.'/buscadores.php';
 
 /* ---------- Compound interest calculator: [auren_interes_compuesto] ---------- */
 add_shortcode('auren_interes_compuesto',static function() {

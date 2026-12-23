@@ -143,6 +143,46 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		WP_CLI::success( count( $doc->get_elements_data() ) . ' secciones cargadas. Estado: ' . get_post_status( $id ) );
 	} );
 
+	/** wp auren-inicio planes: writes the current free and paid plans on the home page, touching only those texts. */
+	WP_CLI::add_command( 'auren-inicio planes', function () {
+		$doc = \Elementor\Plugin::$instance->documents->get( (int) get_option( 'page_on_front' ), false );
+		$user = get_user_by( 'id', (int) get_post_field( 'post_author', $doc->get_main_id() ) );
+		wp_set_current_user( $user ? $user->ID : 0 );
+		$paid = array( 'Curso de trading desde cero', 'Curso de Bitcoin y criptomonedas', 'Seguimiento de tu avance' );
+		$set  = array(
+			'36f03f2' => array( 'title' => 'ENTRA A AUREN' ),
+			'9337138' => array( 'editor' => '<p>Registrarte es gratis. Los cursos van con la membresía.</p>' ),
+			'02e987c' => array( 'title' => 'Comunidad' ),
+			'092ebe3' => array( 'icon_list' => array( 'Red social de Auren', 'Grupos y foros', 'Curso de bienvenida' ) ),
+			'443f39d' => array( 'icon_list' => $paid ),
+			'a6639da' => array( 'text' => 'Registrarme gratis' ),
+			'747e99d' => array( 'title' => 'Membresía' ),
+			'2623bcd' => array( 'editor' => '<p>10 USD/mes</p>' ),
+			'effd39c' => array( 'icon_list' => array_merge( array( 'Todo lo de Comunidad' ), $paid ) ),
+			'f219215' => array( 'text' => 'Quiero los cursos' ),
+		);
+		$done = 0;
+		$walk = function ( $els ) use ( &$walk, $set, &$done ) {
+			foreach ( $els as &$el ) {
+				foreach ( $set[ $el['id'] ] ?? array() as $key => $value ) {
+					if ( 'icon_list' === $key ) {
+						$rows = array();
+						foreach ( $value as $i => $text ) { $rows[] = array_merge( $el['settings']['icon_list'][0], array( 'text' => $text, '_id' => substr( md5( $el['id'] . $i ), 0, 7 ) ) ); }
+						$value = $rows;
+					}
+					$el['settings'][ $key ] = $value;
+					$done++;
+				}
+				if ( ! empty( $el['elements'] ) ) { $el['elements'] = $walk( $el['elements'] ); }
+			}
+			return $els;
+		};
+		$data = $walk( $doc->get_elements_data() );
+		if ( count( $set ) !== $done ) { WP_CLI::error( "Solo encontré $done de " . count( $set ) . ' textos; no guardé nada.' ); }
+		if ( ! $doc->save( array( 'elements' => $data ) ) ) { WP_CLI::error( 'Elementor no pudo guardar la página.' ); }
+		WP_CLI::success( 'Planes actualizados.' );
+	} );
+
 	/** wp auren-inicio html <id> [--usuario=<id>]: the page as a visitor would get it, compressed, to review a draft. */
 	WP_CLI::add_command( 'auren-inicio html', function ( $args, $opts ) {
 		$id = absint( $args[0] ?? 0 );

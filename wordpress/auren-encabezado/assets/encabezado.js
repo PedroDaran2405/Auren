@@ -55,12 +55,25 @@ document.querySelectorAll('.elementor .profile_bit_wrapper--circle').forEach(fun
 
 // Menú de usuario: se queda abierto mientras el cursor va hacia un submenú, aunque cruce una orilla u otra opción
 var uw=head.querySelector('#header-aside .user-wrap'),sub=uw&&uw.querySelector('.sub-menu');
+// Rayita de luz del menú de usuario: señala la sección en la que estás y acompaña al cursor
+var luz=function(){},uin=uw&&uw.querySelector('.sub-menu-inner');
+if(uin){
+  var ur=el('span','ae-raya'),aqui=null,largo=0;uin.append(ur);
+  uin.querySelectorAll(':scope>li>a[href]').forEach(function(a){
+    if(a.closest('.logout-link')||a.origin!==location.origin)return;var ruta=a.pathname.replace(/\/?$/,'/');
+    if(ruta.length>largo&&ruta.length>1&&(location.pathname.replace(/\/?$/,'/')).indexOf(ruta)===0){largo=ruta.length;aqui=a.parentElement;}
+  });
+  if(aqui){aqui.classList.add('ae-aqui');aqui.querySelector(':scope>a').setAttribute('aria-current','page');}
+  luz=function(li){li=li||aqui;var a=li&&li.querySelector(':scope>a');if(!a){ur.style.opacity='0';return;}
+    var t='translateY('+(li.offsetTop+a.offsetTop*(a.offsetParent===li)+(a.offsetHeight-24)/2)+'px)';if(ur.style.opacity!=='1'){ur.style.transition='opacity .3s';ur.style.transform=t;ur.offsetWidth;ur.style.transition='';}ur.style.transform=t;ur.style.opacity='1';};
+  luz();addEventListener('load',function(){luz();});
+}
 if(uw&&sub&&matchMedia('(hover:hover)').matches){
   uw.classList.add('ae-js');
   var cur=null,off=0,sw=0,pts=[];
-  var set=function(li){clearTimeout(sw);sw=0;if(cur===li)return;if(cur)cur.classList.remove('ae-abre');cur=li;if(li)li.classList.add('ae-abre');};
+  var set=function(li){clearTimeout(sw);sw=0;if(cur===li)return;if(cur)cur.classList.remove('ae-abre');cur=li;if(li)li.classList.add('ae-abre');luz(li);};
   var bit=function(){if(window.jQuery)window.jQuery('.profile_bit.active').trigger('mouseleave');}; // La ventana de perfil no debe quedarse abierta detrás
-  var open=function(){clearTimeout(off);if(!uw.classList.contains('ae-on')){uw.classList.add('ae-on');body.classList.add('ae-menu');bit();}};
+  var open=function(){clearTimeout(off);if(!uw.classList.contains('ae-on')){uw.classList.add('ae-on');body.classList.add('ae-menu');luz(cur);bit();}};
   var close=function(){uw.classList.remove('ae-on');body.classList.remove('ae-menu');set(null);bit();};
   // ¿El movimiento apunta al submenú abierto?
   var toward=function(){

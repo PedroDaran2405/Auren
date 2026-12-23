@@ -74,3 +74,23 @@ CATEGORIAS=[
  ('noticias',0,'Noticias','Lo que pasa en el mundo del dinero y lo que significa para ti.','Noticias financieras explicadas para México','Noticias financieras explicadas en palabras simples: qué pasó, por qué importa y cómo te afecta en México.'),
 ]
 RUTA=['que-son-los-mercados-financieros','diferencia-entre-ahorrar-e-invertir','como-empezar-a-invertir-desde-cero','que-es-un-broker','como-verificar-si-un-broker-esta-regulado','como-detectar-una-estafa-financiera']
+
+# Modelo vigente: registrarse es gratis y abre la comunidad; los cursos van con la membresía de 10 USD al mes.
+MODELO={
+1528:[('Auren FX es una academia gratuita, comunidad y ecosistema de herramientas creado','Auren FX es una academia, comunidad y ecosistema de herramientas creado'),
+ ('una academia gratuita, comunidad y ecosistema educativo de trading.','una academia, comunidad y ecosistema educativo de trading.'),
+ ('¿Por qué la academia es gratuita?','¿Qué es gratis en Auren FX y qué se paga?'),
+ ('<p>Auren puede generar ingresos mediante su relación comercial con Vantage y, cuando se indique, mediante una participación en las ganancias nuevas de determinadas estrategias. Esto permite que la formación y la comunidad sean accesibles sin cobrar una entrada elevada al alumno.</p>',
+  '<p>Crear tu cuenta en Auren es gratis y te da acceso a la comunidad, que funciona como una red social de trading. Los cursos forman parte de la membresía, que cuesta 10 USD al mes.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Además, Auren puede recibir ingresos por su relación comercial con Vantage y, cuando se indique, por una participación en las ganancias nuevas de determinadas estrategias.</p>')],
+1529:[('con una academia gratuita, una comunidad','con una academia, una comunidad')],
+1530:[('educación gratuita, personas reales','precios claros, personas reales'),
+ ('<strong>Academia gratuita:</strong> una ruta de aprendizaje para comenzar sin tener que comprar un curso costoso.','<strong>Academia:</strong> una ruta de aprendizaje incluida en la membresía de 10 USD al mes, sin tener que comprar un curso costoso.'),
+ ('¿Cómo gana dinero Auren si la academia es gratuita?','¿Cómo gana dinero Auren?'),
+ ('<p>Auren puede recibir compensaciones','<p>Auren cobra una membresía de 10 USD al mes por los cursos. También puede recibir compensaciones'),
+ ('<p>El modelo permite que más personas accedan gratuitamente a la academia, la comunidad y el acompañamiento. No tienes que pagar primero por aprender para después descubrir si la herramienta se adapta a ti.</p>','<p>Registrarte y entrar a la comunidad es gratis. Así puedes conocer Auren por dentro y decidir después si quieres la membresía.</p>')],
+1532:[('En Auren puedes comenzar aprendiendo gratuitamente y abrir Vantage','En Auren puedes entrar gratis a la comunidad, resolver tus dudas y abrir Vantage')],
+1533:[('academia gratuita, estrategias','una academia, estrategias')],
+1535:[('Con Auren tienes una academia gratuita, una comunidad','Con Auren tienes una academia, una comunidad')],
+}
+EXISTENTES[1528]['faq'].insert(0,('¿Cuánto cuesta Auren FX?','Registrarte es gratis e incluye la comunidad. Para entrar a los cursos necesitas la membresía, que cuesta 10 USD al mes.'))
+EXISTENTES[1528]['clave'].insert(1,'Registrarte es gratis. Los cursos van con la membresía de 10 USD al mes.')

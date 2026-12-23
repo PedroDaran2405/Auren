@@ -60,6 +60,8 @@ def md(t,slug):
 NUEVO={'blog/trading-manual-vs-copy-trading':'trading-manual-vs-copy-trading','blog/que-es-el-copy-trading':'que-es-el-copy-trading','blog-que-es-el-copy-trading':'que-es-el-copy-trading','blog/cuanto-dinero-necesito-para-copy-trading':'cuanto-dinero-necesito-para-copy-trading','blog/cuanto-se-puede-ganar-con-copy-trading':'cuanto-se-puede-ganar-con-copy-trading','blog/que-es-auren-fx':'que-es-auren-fx','blog/vantage-es-seguro-en-mexico':'vantage-es-seguro-en-mexico','blog/retirar-dinero-de-vantage':'retirar-dinero-de-vantage'}
 def viejo(i,e):
     t=open(f'{SRC}/u{i}.html').read().strip()
+    for a,b in MODELO.get(i,[]):
+        assert a in t,(i,a); t=t.replace(a,b)
     t=re.sub(r'<!-- wp:spacer.*?<!-- /wp:spacer -->\s*','',t,flags=re.S)
     t=re.sub(r'(<h[23][^>]*>)<strong>(.*?)</strong>(</h[23]>)',r'\1\2\3',t,flags=re.S)
     def sub(m):  # párrafo en negritas usado como subtítulo -> subtítulo real
