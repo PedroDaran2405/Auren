@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900},deviceScaleFactor:1.25});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/arte.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
+for(const n of ['portada','ruta','riesgo','app'])for(const c of ['claro','azul'])await p.locator(`#${n}-${c}`).screenshot({path:`o/${n}-${c}.png`});await b.close()})()

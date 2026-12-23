@@ -1,0 +1,7 @@
+@font-face{font-family:Ar;src:url(Archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Ro;src:url(Roboto.woff2);font-weight:100 900;font-stretch:75% 100%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Ro;background:#888}
+.s{position:relative;width:1200px;height:675px;overflow:hidden;--a:#1463FF;--b:#35C3FF;--t:#071130;--m:#5B6785;--l:#DCE5F4;--c:#fff;--f:#F3F7FE;background:#fff;color:var(--t);margin-bottom:20px}
+.s.o{--t:#F5F9FF;--m:#9FB6DC;--l:rgba(120,180,255,.22);--c:rgba(70,130,255,.12);--f:rgba(90,150,255,.10);background:radial-gradient(900px 620px at 78% 20%,#0E3FA8 0,rgba(14,63,168,0) 70%),radial-gradient(700px 500px at 0 100%,#062a78 0,rgba(6,42,120,0) 70%),#020A22}
+.ti{font:900 92px/.9 Ar;font-stretch:78%;letter-spacing:-2px;text-transform:uppercase}
