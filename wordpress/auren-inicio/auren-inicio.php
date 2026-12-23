@@ -121,7 +121,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	WP_CLI::add_command( 'auren-inicio cargar', function ( $args, $opts ) {
 		$id   = absint( $args[0] ?? 0 );
 		$file = __DIR__ . '/plantilla.php';
-		if ( 'page' !== get_post_type( $id ) || '1' !== get_post_meta( $id, '_auren_landing', true ) ) {
+		if ( ! in_array( get_post_type( $id ), array( 'page', 'post' ), true ) || '1' !== get_post_meta( $id, '_auren_landing', true ) ) {
 			WP_CLI::error( 'La página no está marcada como diseño Auren.' );
 		}
 		if ( ! class_exists( '\Elementor\Plugin' ) || ! is_readable( $file ) ) {
@@ -146,7 +146,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	/** wp auren-inicio html <id> [--usuario=<id>]: the page as a visitor would get it, compressed, to review a draft. */
 	WP_CLI::add_command( 'auren-inicio html', function ( $args, $opts ) {
 		$id = absint( $args[0] ?? 0 );
-		if ( 'page' !== get_post_type( $id ) || ( 'publish' !== get_post_status( $id ) && '1' !== get_post_meta( $id, '_auren_landing', true ) ) ) {
+		if ( ! in_array( get_post_type( $id ), array( 'page', 'post' ), true ) || ( 'publish' !== get_post_status( $id ) && '1' !== get_post_meta( $id, '_auren_landing', true ) ) ) {
 			WP_CLI::error( 'Solo páginas publicadas o el borrador del diseño Auren.' );
 		}
 		wp_set_current_user( absint( $opts['usuario'] ?? 0 ) );
@@ -162,7 +162,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		$_SERVER['REQUEST_URI']    = '/?page_id=' . $id;
 		$_GET = array( 'page_id' => (string) $id );
 		ob_start();
-		wp( array( 'page_id' => $id ) );
+		wp( 'post' === get_post_type( $id ) ? array( 'p' => $id ) : array( 'page_id' => $id ) );
 		\Elementor\Plugin::$instance->frontend->init();
 		include ABSPATH . WPINC . '/template-loader.php';
 		WP_CLI::line( 'GZ:' . base64_encode( gzencode( ob_get_clean(), 9 ) ) );
