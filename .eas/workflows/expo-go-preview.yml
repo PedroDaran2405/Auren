@@ -1,0 +1,24 @@
+name: Vista previa en Expo Go
+
+# Started by hand. Publishes JavaScript only; it creates no binaries and never
+# touches the preview or production channels. Custom steps are used because the
+# app lives in apps/mobile while Expo reads the repository from its root.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  publish:
+    name: Publicar para Expo Go
+    environment: preview
+    env:
+      AUREN_EXPO_GO: '1'
+      EXPO_PUBLIC_WORDPRESS_URL: https://www.aurenfx.com
+      EXPO_NO_TELEMETRY: '1'
+      npm_config_cache: /tmp/npm-cache
+    steps:
+      - uses: eas/checkout
+      - name: Instalar dependencias
+        run: npm ci --no-audit
+      - name: Publicar
+        working_directory: ./apps/mobile
+        run: npx --yes eas-cli@25.3.0 update --branch expo-go --environment preview --message "Vista previa para Expo Go" --non-interactive
