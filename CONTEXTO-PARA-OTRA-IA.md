@@ -147,7 +147,7 @@ Leer docs/DEVICE_TESTING.md y docs/DISTRIBUTION.md para pasos y límites. No pro
 
 ## 11. Producto, membresías y contenido pendiente
 
-La especificación define Gratis y PRO; mensual/anual son modalidades de PRO. Referencia comercial: 15 USD/mes o 150 USD/año, prueba de tres días para suscripción con método de pago. Los valores deben obtenerse/validarse en el servidor, no fijarse permanentemente en la app. El checkout/pasarela no está aceptado como funcional y no se activaron compras.
+La especificación define Gratis y PRO; mensual/anual son modalidades de PRO. Referencia comercial: 10 USD/mes o 150 USD/año (anual por revisar), prueba de tres días para suscripción con método de pago. Los valores deben obtenerse/validarse en el servidor, no fijarse permanentemente en la app. El checkout/pasarela no está aceptado como funcional y no se activaron compras.
 
 Curso introductorio observado: 1010, siete lecciones. Cursos de pago: 1218 y 324. Producto de membresía: 1684; variaciones 1685/1686. Son IDs de esa instalación, no constantes universales. La auditoría encontró cinco lecciones introductorias vacías; no sustituirlas por contenido ficticio ni afirmar que ya hay siete videos terminados.
 

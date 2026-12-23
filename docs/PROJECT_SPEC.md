@@ -30,7 +30,7 @@ Como referencia editorial para una futura revisión del curso gratuito, se propu
 
 ### Auren PRO
 
-- Precio elegido: 15 USD mensuales o 150 USD anuales.
+- Precio elegido: 10 USD mensuales (cambio de Pedro, diciembre de 2026) o 150 USD anuales (por revisar: hoy sale más caro que doce meses).
 - La modalidad anual ahorra 30 USD frente a doce mensualidades al precio actual.
 - En el sitio se conserva una prueba de tres días para nuevos suscriptores. Requiere método de pago; después se cobra la modalidad contratada y se renueva hasta cancelar.
 - Esto es distinto de tomar el curso Gratis, que no requiere tarjeta, y de la promoción por broker, que no autoriza cobros al terminar.
@@ -73,7 +73,7 @@ Identificadores observados, que deben comprobarse y convertirse en configuració
 | Curso de trading | 1218 | Curso 1: Trading desde Cero, de pago |
 | Curso de criptomonedas | 324 | Entendiendo el Mundo del Bitcoin y las Criptomonedas, de pago |
 | Producto de membresía | 1684 | Membresía Auren, suscripción variable |
-| Variación mensual | 1685 | 15 USD por mes |
+| Variación mensual | 1685 | 10 USD por mes |
 | Variación anual | 1686 | 150 USD por año |
 
 URL pública del curso de trading:

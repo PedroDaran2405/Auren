@@ -6,7 +6,7 @@ import json, sys, hashlib
 M = json.load(open(sys.argv[1])); T = sys.argv[2]; O = T == 'azul'; _n = [0]
 TXT, MUT, ACC = ('#F5F9FF', '#A3B8DC', '#35C3FF') if O else ('#1B1F2A', '#6B7280', '#1463FF')
 REG, LOGIN = '/register/', '/wp-login.php'
-PRECIO, ALUMNOS = '$10 USD', '753'
+PRECIO, MES, ALUMNOS = '$10 USD', '$10 USD/mes', '753'
 
 def uid(): _n[0] += 1; return hashlib.md5(f'skool-{T}-{_n[0]}'.encode()).hexdigest()[:7]
 def px(v): return {'unit': 'px', 'size': v, 'sizes': []}
@@ -48,7 +48,7 @@ def BTN(t, url, cls='', **s):
 def VID(f, poster, title):
     return W('video', {'video_type': 'hosted', 'hosted_url': {'url': M[f]['url'], 'id': M[f]['id']}, 'controls': 'yes', 'play_on_mobile': 'yes', 'show_image_overlay': 'yes', 'image_overlay': img(poster, title), 'image_overlay_size': 'full', 'show_play_icon': 'yes', 'play_icon': ico('fas fa-play'), 'play_icon_color': '#FFFFFF', 'play_icon_size': px(30), 'aspect_ratio': '169'}, '', title)
 
-UNIRSE = f'UNIRSE {PRECIO}'
+UNIRSE = f'UNIRSE {MES}'
 NOMBRE = 'Auren FX | Trading desde Cero'
 
 app = C([C([IMG('icono.webp', 'Auren FX', 'sk-icono', **AUTO),
@@ -69,7 +69,7 @@ galeria = C([C([IMG(f, a, '', 'Foto · ' + t) for f, a, t in FOTOS] + [VID('cono
     C([IMG(f, '', '', 'Miniatura · ' + t) for f, a, t in FOTOS] + [IMG('conoce-mini.webp', '', '', 'Miniatura · Conoce Auren'), IMG('como-mini.webp', '', '', 'Miniatura · Cómo funciona')], 'Miniaturas (mismo orden)', 'sk-minis', 'row', 8, flex_wrap='nowrap')], 'Galería', 'sk-galeria', g=10)
 
 dato = lambda ic, t: C([ic, H(t, 'div', **AUTO, **typ(16, 500, 22, 15, 20))], t, 'sk-dato', 'row', 10, flex_align_items='center')
-datos = C([dato(ICON('fas fa-lock', 19, 'sk-linea'), 'Privado'), dato(ICON('fas fa-user-friends', 21, 'sk-linea'), f'{ALUMNOS} estudiantes'), dato(ICON('fas fa-tag', 19, 'sk-linea'), PRECIO), dato(IMG('icono.webp', '', 'sk-icono sk-mini', **AUTO), 'Por Auren FX')],
+datos = C([dato(ICON('fas fa-lock', 19, 'sk-linea'), 'Privado'), dato(ICON('fas fa-user-friends', 21, 'sk-linea'), f'{ALUMNOS} estudiantes'), dato(ICON('fas fa-tag', 19, 'sk-linea'), MES), dato(IMG('icono.webp', '', 'sk-icono sk-mini', **AUTO), 'Por Auren FX')],
     'Datos', 'sk-datos', 'row', 0, flex_wrap='wrap')
 
 L = lambda *a: ''.join(f'<p>{x}</p>' for x in a)
@@ -79,6 +79,7 @@ desc = P(L('🏆 Comunidad para aprender trading desde cero',
     'Y no te quedas solo con las clases.',
     'En las sesiones EN VIVO analizamos el mercado, revisamos ejemplos y resolvemos tus dudas.',
     f'🎓 {ALUMNOS} estudiantes<br>📚 Cursos paso a paso, a tu ritmo<br>🔴 Sesiones en vivo<br>💬 Comunidad, grupos y foros<br>⭐ Niveles y logros por estudiar',
+    '⛔ Cancela cuando quieras',
     '⚠️ El trading implica riesgo. Aquí aprendes a manejarlo; no prometemos ganancias.'), cls='sk-texto', **typ(16, 400, 25, 16, 24))
 
 EJ = ['Reseña de ejemplo. Aquí va lo que cuente un estudiante: cómo llegó a Auren, qué sabía antes de empezar y qué entiende ahora del mercado. Cámbiala por una reseña real antes de lanzar la campaña.',
@@ -100,7 +101,7 @@ legal = P('<p>Auren FX &nbsp;·&nbsp; <a href="/privacy-policy/">privacidad</a>,
 izq = C([titulo, galeria, datos, BTN(UNIRSE, REG, 'sk-unirse'), desc, resenas, legal], 'Contenido principal', 'sk-hoja', g=18)
 cifra = lambda n, t: C([H(n, 'div', align='center', **typ(19, 700, 24)), H(t, 'div', MUT, align='center', **typ(13, 400, 17))], t, _flex_size='grow', width=px(0))
 der = C([C([IMG(f'portada-{T}.webp', '', 'sk-tapa'), C([H(NOMBRE, 'h2', **typ(19, 700, 25)), P('<p>Aprende a entender el mercado, cuidar tu capital y operar con un plan.</p>', cls='sk-texto', **typ(15, 400, 22)),
-    C([cifra(ALUMNOS, 'Estudiantes'), cifra('3', 'Cursos'), cifra(PRECIO, 'Inscripción')], 'Cifras', 'sk-cifras', 'row', 0), BTN(UNIRSE, REG)], 'Texto', g=16, pad=box(18, 18, 20))], 'Tarjeta', 'sk-tarjeta')], 'Tarjeta lateral (solo computadora)', 'sk-lado', hide_mobile='hidden-mobile', hide_tablet='hidden-tablet')
+    C([cifra(ALUMNOS, 'Estudiantes'), cifra('3', 'Cursos'), cifra(PRECIO, 'Al mes')], 'Cifras', 'sk-cifras', 'row', 0), BTN(UNIRSE, REG)], 'Texto', g=16, pad=box(18, 18, 20))], 'Tarjeta', 'sk-tarjeta')], 'Tarjeta lateral (solo computadora)', 'sk-lado', hide_mobile='hidden-mobile', hide_tablet='hidden-tablet')
 fija = C([C([BTN(UNIRSE, REG)], 'Contenido', 'sk-ancho')], 'Botón fijo en celular', 'sk-fija', hide_desktop='hidden-desktop')
 aviso = C([IMG('icono.webp', '', 'sk-icono sk-grande', **AUTO), H('La app de Auren está en camino', 'h2', align='center', **typ(23, 700, 29)), P('<p>Mientras tanto, inscríbete y toma tus clases desde el navegador de tu celular o computadora.</p>', MUT, align='center', cls='sk-texto', **typ(16, 400, 24)), BTN(UNIRSE, REG)],
     'Ventana de la app (se abre con DESCARGAR)', 'sk-aviso', g=16, flex_align_items='center')
