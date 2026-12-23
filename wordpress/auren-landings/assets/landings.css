@@ -96,7 +96,7 @@ font-family:Roboto,system-ui,sans-serif;color:var(--texto)}
 .sk-hoja.e-con,.sk-tarjeta.e-con{background:rgba(255,255,255,.82);border:1px solid var(--linea);border-radius:18px;box-shadow:inset 0 1px 0 var(--brillo),var(--sombra)}
 .sk-azul .sk-hoja,.sk-azul .sk-tarjeta{background:linear-gradient(160deg,rgba(80,140,255,.13),rgba(30,70,190,.07))}
 .sk-hoja.e-con{flex:1 1 0;min-width:0;padding:26px}
-.sk-datos>.sk-dato{width:auto;margin-right:30px}
+.sk-datos>.sk-dato{width:auto;margin-right:20px}
 .sk-lado.e-con{width:304px;flex:none;position:sticky;top:78px}.sk-tarjeta{overflow:hidden}
 .sk-tapa img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .sk-cifras.e-con{border-block:1px solid var(--linea);padding-block:14px}.sk-cifras>*+*{border-left:1px solid var(--linea)!important}

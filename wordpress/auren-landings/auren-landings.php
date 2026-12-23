@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Auren Landings
  * Description: Páginas de campaña sin encabezado ni pie, con galería, reseñas y botón fijo. El contenido se edita en Elementor.
- * Version: 1.0.1
+ * Version: 1.1.1
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
-define('AUREN_LANDINGS_VERSION','1.0.1');
+define('AUREN_LANDINGS_VERSION','1.1.1');
 
 /** Only pages flagged with the _auren_campana field are affected. */
 function auren_landings_is() {
@@ -62,6 +62,44 @@ function auren_landings_clean_scripts() {
 }
 add_action('wp_print_scripts','auren_landings_clean_scripts',9999);
 add_action('wp_print_footer_scripts','auren_landings_clean_scripts',1);
+
+/** True when a card can really be charged every month. With Stripe in test mode, only the shop team gets to the checkout. */
+function auren_landings_can_charge() {
+    if(!function_exists('WC') || !class_exists('WC_Subscriptions')){ return false; }
+    foreach(WC()->payment_gateways()->payment_gateways() as $gateway){
+        if($gateway->enabled!=='yes' || !$gateway->supports('subscriptions') || !$gateway->is_available()){ continue; }
+        if(str_starts_with($gateway->id,'stripe')){
+            $settings=(array)get_option('woocommerce_stripe_settings',array());
+            if(($settings['testmode'] ?? 'no')==='yes' && !current_user_can('manage_woocommerce')){ continue; }
+        }
+        return true;
+    }
+    return false;
+}
+
+/** Link of the "Unirse" buttons: /?auren_unirse=mensual (or anual). Goes to the checkout, or to the free sign-up while there is no way to pay. */
+add_action('template_redirect',static function() {
+    $plan=isset($_GET['auren_unirse']) && is_string($_GET['auren_unirse']) ? sanitize_key($_GET['auren_unirse']) : '';
+    $skus=array('mensual'=>'AUREN-MENSUAL','anual'=>'AUREN-ANUAL');
+    if(!isset($skus[$plan])){ return; }
+    nocache_headers();
+    $to=is_user_logged_in() ? home_url('/panel-de-estudiantes/') : home_url('/register/');
+    if(auren_landings_can_charge()){
+        $variation=wc_get_product(wc_get_product_id_by_sku($skus[$plan]));
+        $parent=$variation ? $variation->get_parent_id() : 0;
+        $member=$parent && is_user_logged_in() && wcs_user_has_subscription(get_current_user_id(),$parent,'active');
+        if($parent && !$member && $variation->is_purchasable() && WC()->cart){
+            $there=false;
+            foreach(WC()->cart->get_cart() as $key=>$item){
+                if((int)$item['product_id']!==$parent){ continue; }
+                if((int)$item['variation_id']===$variation->get_id()){ $there=true; }else{ WC()->cart->remove_cart_item($key); }
+            }
+            if($there || WC()->cart->add_to_cart($parent,1,$variation->get_id(),$variation->get_variation_attributes())){ $to=wc_get_checkout_url(); }
+        }
+    }
+    wp_safe_redirect($to);
+    exit;
+},1);
 
 add_filter('display_post_states',static function($states,$post) {
     if(get_post_meta($post->ID,'_auren_campana',true)==='1'){ $states['auren_campana']='Campaña'; }

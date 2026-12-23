@@ -5,7 +5,7 @@ Los textos, cifras y reseñas marcados como ejemplo se cambian en Elementor ante
 import json, sys, hashlib
 M = json.load(open(sys.argv[1])); T = sys.argv[2]; O = T == 'azul'; _n = [0]
 TXT, MUT, ACC = ('#F5F9FF', '#A3B8DC', '#35C3FF') if O else ('#1B1F2A', '#6B7280', '#1463FF')
-REG, LOGIN = '/register/', '/wp-login.php'
+REG, LOGIN = '/?auren_unirse=mensual', '/wp-login.php'
 PRECIO, MES, ALUMNOS = '$10 USD', '$10 USD/mes', '753'
 
 def uid(): _n[0] += 1; return hashlib.md5(f'skool-{T}-{_n[0]}'.encode()).hexdigest()[:7]
@@ -64,12 +64,12 @@ titulo = C([C([H(NOMBRE, 'h1', **typ(26, 700, 32, 20, 25)),
     C([STARS(17), H('5.0 · Reseñas de ejemplo', 'div', MUT, **AUTO, **typ(15, 500, 20, 14, 18))], 'Calificación', '', 'row', 8, flex_align_items='center')], 'Título', _flex_size='grow', width=px(0), g=5),
     ICON('fas fa-heart', 20, 'sk-corazon sk-linea')], 'Nombre y calificación', '', 'row', 12, flex_align_items='center')
 
-FOTOS = [(f'portada-{T}.webp', 'Auren FX: trading desde cero', 'Portada'), (f'ruta-{T}.webp', 'Tu ruta paso a paso dentro de Auren', 'Ruta'), (f'riesgo-{T}.webp', 'Primero, cuida tu capital: entrada, objetivo y límite de pérdida', 'Riesgo'), (f'app-{T}.webp', 'Clases, sesiones en vivo y comunidad en un solo lugar', 'Plataforma')]
-galeria = C([C([IMG(f, a, '', 'Foto · ' + t) for f, a, t in FOTOS] + [VID('conoce.mp4', 'conoce.webp', 'Video · Conoce Auren'), VID('como.mp4', 'como.webp', 'Video · Cómo funciona')], 'Fotos y videos (en orden)', 'sk-fotos', 'row', 0, flex_wrap='nowrap'),
-    C([IMG(f, '', '', 'Miniatura · ' + t) for f, a, t in FOTOS] + [IMG('conoce-mini.webp', '', '', 'Miniatura · Conoce Auren'), IMG('como-mini.webp', '', '', 'Miniatura · Cómo funciona')], 'Miniaturas (mismo orden)', 'sk-minis', 'row', 8, flex_wrap='nowrap')], 'Galería', 'sk-galeria', g=10)
+FOTOS = [(f'portada-alfredo-{T}.webp', 'Alfredo Marentes, instructor de Auren FX: trading desde cero', 'Portada'), (f'ruta-{T}.webp', 'Tu ruta paso a paso dentro de Auren', 'Ruta'), (f'riesgo-{T}.webp', 'Primero, cuida tu capital: entrada, objetivo y límite de pérdida', 'Riesgo'), (f'app-{T}.webp', 'Clases, sesiones en vivo y comunidad en un solo lugar', 'Plataforma')]
+galeria = C([C([IMG(f, a, '', 'Foto · ' + t) for f, a, t in FOTOS] + [VID('conoce-alfredo.mp4', 'conoce.webp', 'Video · Conoce Auren'), VID('como.mp4', 'como.webp', 'Video · Cómo funciona')], 'Fotos y videos (en orden)', 'sk-fotos', 'row', 0, flex_wrap='nowrap'),
+    C([IMG(f, '', '', 'Miniatura · ' + t) for f, a, t in FOTOS] + [IMG('conoce-alfredo-mini.webp', '', '', 'Miniatura · Conoce Auren'), IMG('como-mini.webp', '', '', 'Miniatura · Cómo funciona')], 'Miniaturas (mismo orden)', 'sk-minis', 'row', 8, flex_wrap='nowrap')], 'Galería', 'sk-galeria', g=10)
 
 dato = lambda ic, t: C([ic, H(t, 'div', **AUTO, **typ(16, 500, 22, 15, 20))], t, 'sk-dato', 'row', 10, flex_align_items='center')
-datos = C([dato(ICON('fas fa-lock', 19, 'sk-linea'), 'Privado'), dato(ICON('fas fa-user-friends', 21, 'sk-linea'), f'{ALUMNOS} estudiantes'), dato(ICON('fas fa-tag', 19, 'sk-linea'), MES), dato(IMG('icono.webp', '', 'sk-icono sk-mini', **AUTO), 'Por Auren FX')],
+datos = C([dato(ICON('fas fa-lock', 19, 'sk-linea'), 'Privado'), dato(ICON('fas fa-user-friends', 21, 'sk-linea'), f'{ALUMNOS} estudiantes'), dato(ICON('fas fa-tag', 19, 'sk-linea'), MES), dato(IMG('alfredo.webp', '', 'sk-icono sk-mini', **AUTO), 'Por Alfredo Marentes')],
     'Datos', 'sk-datos', 'row', 0, flex_wrap='wrap')
 
 L = lambda *a: ''.join(f'<p>{x}</p>' for x in a)
@@ -100,7 +100,7 @@ legal = P('<p>Auren FX &nbsp;·&nbsp; <a href="/privacy-policy/">privacidad</a>,
 
 izq = C([titulo, galeria, datos, BTN(UNIRSE, REG, 'sk-unirse'), desc, resenas, legal], 'Contenido principal', 'sk-hoja', g=18)
 cifra = lambda n, t: C([H(n, 'div', align='center', **typ(19, 700, 24)), H(t, 'div', MUT, align='center', **typ(13, 400, 17))], t, _flex_size='grow', width=px(0))
-der = C([C([IMG(f'portada-{T}.webp', '', 'sk-tapa'), C([H(NOMBRE, 'h2', **typ(19, 700, 25)), P('<p>Aprende a entender el mercado, cuidar tu capital y operar con un plan.</p>', cls='sk-texto', **typ(15, 400, 22)),
+der = C([C([IMG(f'portada-alfredo-{T}.webp', '', 'sk-tapa'), C([H(NOMBRE, 'h2', **typ(19, 700, 25)), P('<p>Aprende a entender el mercado, cuidar tu capital y operar con un plan.</p>', cls='sk-texto', **typ(15, 400, 22)),
     C([cifra(ALUMNOS, 'Estudiantes'), cifra('3', 'Cursos'), cifra(PRECIO, 'Al mes')], 'Cifras', 'sk-cifras', 'row', 0), BTN(UNIRSE, REG)], 'Texto', g=16, pad=box(18, 18, 20))], 'Tarjeta', 'sk-tarjeta')], 'Tarjeta lateral (solo computadora)', 'sk-lado', hide_mobile='hidden-mobile', hide_tablet='hidden-tablet')
 fija = C([C([BTN(UNIRSE, REG)], 'Contenido', 'sk-ancho')], 'Botón fijo en celular', 'sk-fija', hide_desktop='hidden-desktop')
 aviso = C([IMG('icono.webp', '', 'sk-icono sk-grande', **AUTO), H('La app de Auren está en camino', 'h2', align='center', **typ(23, 700, 29)), P('<p>Mientras tanto, inscríbete y toma tus clases desde el navegador de tu celular o computadora.</p>', MUT, align='center', cls='sk-texto', **typ(16, 400, 24)), BTN(UNIRSE, REG)],
