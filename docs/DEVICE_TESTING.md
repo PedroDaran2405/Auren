@@ -20,6 +20,14 @@ Esta entrega incluye manifest con identidad estable, iconos PNG 192/512, icono A
 
 Reabrir un icono puede recuperar la ventana anterior sin recargarla: por eso existe el aviso de versión y el botón explícito. La firma abreviada en Perfil identifica el bundle durante reportes de errores. No se muestran credenciales ni estado administrativo en los metadatos públicos.
 
+## Vista previa en Expo Go · 23 de diciembre de 2026
+
+Canal `expo-go` publicado en EAS Update para el cliente Expo Go (SDK 58), sin membresía de Apple. El flujo manual `.eas/workflows/expo-go-preview.yml` corre en Expo con Node 24, publica solo JavaScript y no toca `preview` ni `production`. `apps/mobile/app.config.js` cambia el runtime a `sdkVersion` únicamente cuando `AUREN_EXPO_GO=1`; sin esa variable se conserva `fingerprint`.
+
+Enlace: `exp://u.expo.dev/b13fe800-5cec-4287-b75a-6565639979ec?runtime-version=exposdk%3A58.0.0&channel-name=expo-go`
+
+Verificado: el servidor de Expo entrega el manifiesto iOS/Android con runtime `exposdk:58.0.0`. **Pendiente:** abrirlo en un iPhone físico, login con retorno `auren://`, sesión, video y teclado. Si la App Store pasa a un Expo Go de otro SDK, habrá que actualizar el proyecto. Expo Go no prueba icono, nombre propio, push ni el binario final. Una app iOS propia instalada mediante EAS sigue requiriendo Apple Developer.
+
 ## Próxima entrega nativa
 
 El repositorio usa Expo/React Native con identificadores `com.aurenfx.academy` y esquema `auren://auth/callback`. El login real usa ese retorno; **Expo Go no sustituye la prueba de la app nativa**. El protocolo de autorización ya pasó en un contexto sin cookies, pero falta validación física del retorno al binario.
