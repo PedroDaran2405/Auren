@@ -159,3 +159,26 @@
 .auren-cristal.sticky-header.registration .site-content,.auren-cristal.sticky-header.activation .site-content{padding-top:0!important}
 /* Landing con sesión iniciada en celular: aire bajo el encabezado */
 @media(max-width:799px){.auren-cristal.auren-en-sitio .site-content [data-elementor-type="wp-page"]{padding-top:34px!important}}
+
+/* Perfil: cápsula de cristal con aire a los lados, sin el azul sólido del tema */
+.auren-cristal #masthead #header-aside .user-wrap{display:flex;align-items:center;height:var(--ae-alto);margin-left:2px!important}
+.auren-cristal #masthead #header-aside .user-wrap>.user-link,.auren-cristal #masthead #header-aside .user-wrap>.user-link:hover,.auren-cristal #masthead #header-aside .user-wrap>.user-link:focus{height:48px;box-sizing:border-box;padding:0 3px 0 14px!important;gap:12px;border-radius:17px!important;background:transparent!important;color:#fff!important;transition:background .3s,box-shadow .3s}
+.auren-cristal #masthead #header-aside .user-wrap:hover>.user-link{background:linear-gradient(180deg,rgba(150,200,255,.15),rgba(90,150,235,.06))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(130,185,255,.16)!important}
+.auren-cristal #masthead #header-aside .user-wrap>.user-link .user-name{color:#fff!important}
+.auren-cristal #masthead .user-wrap:hover>.user-link>img{transform:none}
+
+/* Puente invisible entre el botón y su menú, y cierre con un respiro */
+.auren-cristal #masthead #header-aside .user-wrap:hover::before{content:"";position:absolute;top:calc(100% - 10px);right:0;width:264px;height:26px;z-index:1}
+.auren-cristal #masthead #header-aside .user-wrap>.sub-menu{z-index:101;transition:opacity .22s ease .28s,visibility 0s linear .5s,transform .3s var(--ae-ease) .28s!important}
+.auren-cristal #masthead #header-aside .user-wrap:hover>.sub-menu,.auren-cristal #masthead #header-aside .user-wrap:focus-within>.sub-menu{opacity:1;visibility:visible;transition-delay:0s!important}
+.auren-cristal #masthead #primary-navbar .primary-menu>.menu-item>.ab-submenu{transition:opacity .22s ease .22s,visibility 0s linear .44s,transform .4s var(--ae-ease) .22s!important}
+.auren-cristal #masthead #primary-navbar .primary-menu>.menu-item:hover>.ab-submenu,.auren-cristal #masthead #primary-navbar .primary-menu>.menu-item:focus-within>.ab-submenu{transition-delay:0s!important}
+/* Al pasar a otra opción, el menú anterior se quita de inmediato */
+.auren-cristal #masthead #primary-navbar .primary-menu:has(>.menu-item:hover)>.menu-item:not(:hover)>.ab-submenu,.auren-cristal #masthead .header-aside-inner:has(>:not(.user-wrap):hover)>.user-wrap>.sub-menu{opacity:0;visibility:hidden;transition-delay:0s!important;transition-duration:.12s!important}
+
+/* Etiquetas y barra de desplazamiento */
+.auren-cristal #masthead .header-aside [data-balloon]::after{background:#0b1a3a!important;color:#e6f0ff!important;border-radius:10px!important;padding:8px 12px!important;font-size:12px!important;box-shadow:inset 0 0 0 1px rgba(120,180,255,.24),0 12px 28px -8px rgba(0,4,18,.8)!important}
+.auren-cristal #masthead .header-aside [data-balloon]::before{display:none!important}
+.auren-cristal #masthead .notification-dropdown .notification-list{scrollbar-width:thin;scrollbar-color:rgba(120,180,255,.35) transparent}
+/* El tema pinta un rectángulo sólido más ancho que el botón */
+.auren-cristal #masthead #header-aside .user-wrap>.user-link::before,.auren-cristal #masthead #header-aside .user-wrap>.user-link::after{content:none!important;display:none!important}
