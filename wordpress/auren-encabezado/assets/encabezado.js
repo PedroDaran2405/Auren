@@ -32,10 +32,26 @@ if(dock&&dm&&matchMedia('(hover:hover)').matches){
   dock.addEventListener('pointermove',function(e){var r=dock.getBoundingClientRect();dock.style.setProperty('--mx',e.clientX-r.left+'px');dock.style.setProperty('--my',e.clientY-r.top+'px');dock.style.setProperty('--on',1);});
   dock.addEventListener('pointerleave',function(){dock.style.setProperty('--on',0);});
   var v=el('span','ae-pastilla-v'),box=dm.parentElement;box.style.position='relative';box.prepend(v);
+  // Rayita de luz: sigue a la opción bajo el cursor y vuelve a la página activa
+  var ry=el('span','ae-raya'),act=dm.querySelector(':scope>.current-menu-item:not(.bb-menu-section)');box.prepend(ry);dock.classList.add('ae-con-raya');
+  var raya=function(li){if(!li){ry.style.opacity='0';return;}var t='translateY('+(li.offsetTop+(li.querySelector(':scope>a').offsetHeight-22)/2)+'px)';if(ry.style.opacity!=='1'){ry.style.transition='opacity .3s';ry.style.transform=t;ry.offsetWidth;ry.style.transition='';}ry.style.transform=t;ry.style.opacity='1';};
+  raya(act);addEventListener('load',function(){if(!dm.matches(':hover'))raya(act);});
+  dm.addEventListener('pointerover',function(e){var li=e.target.closest('#buddypanel-menu>li');if(li&&!li.matches('.bb-menu-section')&&li.querySelector(':scope>a'))raya(li);});
+  dm.addEventListener('pointerleave',function(){raya(act);});
+  dm.addEventListener('focusin',function(e){var li=e.target.closest('#buddypanel-menu>li');if(li&&e.target.matches(':focus-visible'))raya(li);});
+  dm.addEventListener('focusout',function(){raya(act);});
   dm.addEventListener('pointerover',function(e){var li=e.target.closest('#buddypanel-menu>li');if(!li)return;if(li.matches('.bb-menu-section,.current-menu-item')){v.style.opacity='0';return;}
     var y='translateY('+li.offsetTop+'px)';if(v.style.opacity!=='1'){v.style.transition='opacity .3s';v.style.transform=y;v.offsetWidth;v.style.transition='';}v.style.transform=y;v.style.opacity='1';});
   dm.addEventListener('pointerleave',function(){v.style.opacity='0';});
 }
+
+// Avance del perfil: aro brillante sobre cristal
+document.querySelectorAll('.elementor .profile_bit_wrapper--circle').forEach(function(w,n){
+  var r=w.querySelector('.progress-bit__ring'),b=w.querySelector('.progress_bit');if(!r||!b)return;
+  var p=Math.max(0,Math.min(100,parseFloat(r.dataset.percentage)||0)),id='ae-azul'+(n||'');
+  b.insertAdjacentHTML('afterbegin','<svg class="ae-aro" viewBox="0 0 124 124" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1685f0"/><stop offset="1" stop-color="#5fdcff"/></linearGradient></defs><circle class="ae-riel" cx="62" cy="62" r="56"/>'+(p?'<circle class="ae-avance" cx="62" cy="62" r="56" pathLength="100" style="--p:'+p+';stroke:url(#'+id+')"/>':'')+'</svg>');
+  w.classList.add('ae-anillo');if(p<100)w.classList.add('ae-falta');
+});
 
 // Menú de usuario: se queda abierto mientras el cursor va hacia un submenú, aunque cruce una orilla u otra opción
 var uw=head.querySelector('#header-aside .user-wrap'),sub=uw&&uw.querySelector('.sub-menu');

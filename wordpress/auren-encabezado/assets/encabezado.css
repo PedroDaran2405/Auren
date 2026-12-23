@@ -262,3 +262,33 @@
 @media(min-width:800px){.auren-cristal.bb-sfwd-aside:not(.bb-sfwd-aside-off) .lms-topic-sidebar-data{top:84px!important;max-height:calc(100vh - 84px)!important}
 .auren-cristal.admin-bar.bb-sfwd-aside .lms-topic-sidebar-data{top:116px!important;max-height:calc(100vh - 116px)!important}
 .auren-cristal.bb-sfwd-aside .lms-topic-sidebar-data .lms-lessions-list{padding-top:20px}}
+
+/* Barra lateral: la rayita de luz acompaña al cursor y regresa a la página activa */
+.auren-cristal .ae-raya{position:absolute;left:0;top:0;width:3px;height:22px;border-radius:0 3px 3px 0;background:var(--ae);box-shadow:0 0 12px 1px var(--ae);opacity:0;pointer-events:none;z-index:3;transition:transform .5s var(--ae-ease),opacity .3s}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel.ae-con-raya .buddypanel-menu>.current-menu-item::before{content:none}
+
+/* Panel de Estudiantes: foto, avance y botón de cristal */
+.auren-cristal .elementor .bb-dash__avatar{position:relative;isolation:isolate;padding:9px;border-radius:30px;border:0!important;overflow:visible;background:linear-gradient(145deg,rgba(190,225,255,.3),rgba(90,150,235,.1) 45%,rgba(60,120,220,.18)),rgba(5,16,42,.3)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.1);backdrop-filter:blur(18px) saturate(1.7) brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 44px -14px rgba(0,6,24,.8),0 0 34px -8px rgba(53,195,255,.5)!important}
+.auren-cristal .elementor .bb-dash__avatar img{display:block;border:0!important;border-radius:22px!important;box-shadow:0 0 0 1px rgba(190,225,255,.18)!important}
+.auren-cristal .elementor .bb-dash__avatar::after,.auren-cristal .ae-anillo .progress_bit::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(130deg,rgba(210,240,255,.85),rgba(110,170,245,.18) 32%,rgba(90,150,235,.14) 66%,rgba(53,195,255,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.auren-cristal .ae-anillo .progress_bit{position:relative;width:138px!important;height:138px!important;margin-inline:auto;border-radius:50%;background:radial-gradient(circle at 32% 20%,rgba(190,228,255,.26),transparent 46%),linear-gradient(160deg,rgba(120,180,255,.18),rgba(50,110,220,.1)),rgba(5,16,42,.42)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.08);backdrop-filter:blur(18px) saturate(1.7) brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -14px 26px -14px rgba(53,150,255,.4),0 18px 40px -14px rgba(0,6,24,.8),0 0 30px -8px rgba(53,195,255,.45)}
+.auren-cristal .ae-anillo .progress_bit_graph{display:none!important}
+.auren-cristal .ae-aro{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);transform:rotate(-90deg);overflow:visible}
+.auren-cristal .ae-aro circle{fill:none;stroke-width:7}
+.auren-cristal .ae-aro .ae-riel{stroke:rgba(170,210,255,.16)}
+.auren-cristal .ae-aro .ae-avance{stroke:url(#ae-azul);stroke-linecap:round;stroke-dasharray:var(--p) 100;filter:drop-shadow(0 0 5px rgba(53,195,255,.85));animation:ae-llena 1.4s var(--ae-ease) both}
+@keyframes ae-llena{from{stroke-dasharray:0 100}}
+.auren-cristal .elementor .ae-anillo~.profile_bit_action .profile_bit_action__link,.auren-cristal .elementor .profile_bit_wrapper .profile_bit_action__link{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px!important;border-radius:14px!important;color:#fff!important;font-weight:600;border:1px solid rgba(140,215,255,.6)!important;background:linear-gradient(180deg,rgba(170,220,255,.32),rgba(53,150,255,.2) 50%,rgba(53,195,255,.3)),rgba(6,24,66,.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 20px 0 rgba(53,195,255,.5),0 0 46px 2px rgba(22,133,240,.35);transition:transform .3s var(--ae-ease),filter .3s}
+.auren-cristal .elementor .profile_bit_action__link::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 36%,rgba(215,243,255,.6) 50%,transparent 64%);transform:translateX(-110%)}
+.auren-cristal .elementor .profile_bit_action__link i{transition:transform .3s var(--ae-ease)}
+.auren-cristal .elementor .profile_bit_action__link:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.auren-cristal .elementor .profile_bit_action__link:hover i{transform:translateX(3px)}
+/* Mientras falte algo por completar, el botón late y un destello lo cruza */
+.auren-cristal .elementor .ae-falta .profile_bit_action__link{animation:ae-late 2.4s ease-in-out infinite}
+.auren-cristal .elementor .ae-falta .profile_bit_action__link::after{animation:ae-cruza 3.6s ease-in-out infinite}
+@keyframes ae-late{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 30px 5px rgba(53,195,255,.82),0 0 70px 10px rgba(22,133,240,.5)}}
+@keyframes ae-cruza{0%,45%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){.auren-cristal .ae-raya{transition:opacity .2s}.auren-cristal .ae-aro .ae-avance,.auren-cristal .elementor .profile_bit_wrapper .profile_bit_action__link,.auren-cristal .elementor .profile_bit_wrapper .profile_bit_action__link::after{animation:none!important}}
+.auren-cristal .elementor .profile_bit_wrapper .profile_bit_action__link{white-space:nowrap}
+.auren-cristal .elementor .profile_bit_action__link i{margin:0!important;line-height:1!important;top:auto!important}
+.auren-cristal .elementor .profile_bit_wrapper .profile_bit__details{border:1px solid rgba(140,195,255,.32)!important;border-radius:20px!important;background:linear-gradient(170deg,rgba(150,200,255,.14),rgba(60,120,220,.07)),rgba(5,16,44,.86)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 26px 54px -16px rgba(0,6,24,.85)!important}
