@@ -26,6 +26,57 @@ if(bar&&matchMedia('(hover:hover)').matches){
   }
 }
 
+// Barra lateral: misma luz y misma pastilla, en vertical
+var dock=document.querySelector('body>.buddypanel'),dm=document.getElementById('buddypanel-menu');
+if(dock&&dm&&matchMedia('(hover:hover)').matches){
+  dock.addEventListener('pointermove',function(e){var r=dock.getBoundingClientRect();dock.style.setProperty('--mx',e.clientX-r.left+'px');dock.style.setProperty('--my',e.clientY-r.top+'px');dock.style.setProperty('--on',1);});
+  dock.addEventListener('pointerleave',function(){dock.style.setProperty('--on',0);});
+  var v=el('span','ae-pastilla-v'),box=dm.parentElement;box.style.position='relative';box.prepend(v);
+  dm.addEventListener('pointerover',function(e){var li=e.target.closest('#buddypanel-menu>li');if(!li)return;if(li.matches('.bb-menu-section,.current-menu-item')){v.style.opacity='0';return;}
+    var y='translateY('+li.offsetTop+'px)';if(v.style.opacity!=='1'){v.style.transition='opacity .3s';v.style.transform=y;v.offsetWidth;v.style.transition='';}v.style.transform=y;v.style.opacity='1';});
+  dm.addEventListener('pointerleave',function(){v.style.opacity='0';});
+}
+
+// Menú de usuario: se queda abierto mientras el cursor va hacia un submenú, aunque cruce una orilla u otra opción
+var uw=head.querySelector('#header-aside .user-wrap'),sub=uw&&uw.querySelector('.sub-menu');
+if(uw&&sub&&matchMedia('(hover:hover)').matches){
+  uw.classList.add('ae-js');
+  var cur=null,off=0,sw=0,pts=[];
+  var set=function(li){clearTimeout(sw);sw=0;if(cur===li)return;if(cur)cur.classList.remove('ae-abre');cur=li;if(li)li.classList.add('ae-abre');};
+  var bit=function(){if(window.jQuery)window.jQuery('.profile_bit.active').trigger('mouseleave');}; // La ventana de perfil no debe quedarse abierta detrás
+  var open=function(){clearTimeout(off);if(!uw.classList.contains('ae-on')){uw.classList.add('ae-on');body.classList.add('ae-menu');bit();}};
+  var close=function(){uw.classList.remove('ae-on');body.classList.remove('ae-menu');set(null);bit();};
+  // ¿El movimiento apunta al submenú abierto?
+  var toward=function(){
+    var w=cur&&cur.querySelector('.ab-sub-wrapper');if(!w||pts.length<2)return false;
+    var r=w.getBoundingClientRect(),a=pts[0],b=pts[pts.length-1];if(performance.now()-b.t>140||b.x>=a.x-1)return false;
+    if(b.x<=r.right)return true;
+    var y=a.y+(b.y-a.y)*(a.x-r.right)/(a.x-b.x);return y>r.top-40&&y<r.bottom+40;
+  };
+  var later=function(li){clearTimeout(sw);sw=setTimeout(function(){if(!li.matches(':hover')){sw=0;return;}if(toward())later(li);else set(li);},110);};
+  document.addEventListener('pointermove',function(e){if(!uw.classList.contains('ae-on'))return;pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(pts.length>6)pts.shift();},{passive:true,capture:true});
+  uw.addEventListener('pointerenter',open);
+  uw.addEventListener('pointerleave',function(){clearTimeout(off);off=setTimeout(close,450);});
+  uw.addEventListener('pointerover',function(e){
+    if(cur&&cur.contains(e.target)){clearTimeout(sw);sw=0;return;}
+    var li=e.target.closest('.sub-menu-inner>li');if(!li)return; // Orillas: no se cierra nada
+    if(cur&&toward())later(li);else set(li);
+  });
+  uw.addEventListener('focusin',function(e){open();var li=e.target.closest('.sub-menu-inner>li');if(li)set(li);});
+  uw.addEventListener('focusout',function(e){if(!uw.contains(e.relatedTarget)&&!uw.matches(':hover'))close();});
+  uw.addEventListener('keydown',function(e){if(e.key==='Escape'){close();if(document.activeElement)document.activeElement.blur();}});
+}
+
+// Lecciones: el tema desplaza la lista hasta la lección actual; que no quede tapada por el encabezado
+var list=document.querySelector('.lms-topic-sidebar-data');
+if(list){
+  var fix=function(){var c=list.querySelector('.lms-lesson-item.current')||list.querySelector('.lms-lesson-item');if(!c||!list.scrollTop)return;var d=c.getBoundingClientRect().top-list.getBoundingClientRect().top-12;if(d<0&&d>-60)list.scrollTop+=d;};
+  var t=0,until=performance.now()+4000;
+  list.addEventListener('scroll',function(){if(performance.now()>until)return;clearTimeout(t);t=setTimeout(fix,60);},{passive:true});
+  ['wheel','touchstart','keydown'].forEach(function(n){list.addEventListener(n,function(){until=0;},{passive:true});});
+  t=setTimeout(fix,300);
+}
+
 // Nivel: porcentaje y ficha con lo que falta. El componente se vuelve a pintar solo, por eso se observa.
 function level(w){
   var l=w.querySelector('.auren-gami__level');if(!l||l.dataset.ae)return;l.dataset.ae='1';

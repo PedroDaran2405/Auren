@@ -182,3 +182,83 @@
 .auren-cristal #masthead .notification-dropdown .notification-list{scrollbar-width:thin;scrollbar-color:rgba(120,180,255,.35) transparent}
 /* El tema pinta un rectángulo sólido más ancho que el botón */
 .auren-cristal #masthead #header-aside .user-wrap>.user-link::before,.auren-cristal #masthead #header-aside .user-wrap>.user-link::after{content:none!important;display:none!important}
+
+/* ===== Barra lateral: misma pieza de cristal que el encabezado ===== */
+@media(min-width:800px){
+.auren-cristal.bb-buddypanel:not(.bb-sfwd-aside){--ap-ancho:74px;--ap-total:88px}
+.auren-cristal.bb-buddypanel:not(.bb-sfwd-aside):not(.register) .site{margin-left:var(--ap-total)}
+.auren-cristal.bb-buddypanel.sticky-header:not(.bb-sfwd-aside) .site-header{left:var(--ap-total);width:calc(100% - var(--ap-total))}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel{box-sizing:border-box;top:var(--ae-top)!important;left:var(--ae-lado)!important;width:var(--ap-ancho)!important;height:auto!important;bottom:var(--ae-lado);padding:0!important;border:0!important;background:none!important;box-shadow:none!important;z-index:613;display:flex;flex-direction:column;transition:width .42s var(--ae-ease) .16s!important}
+.auren-cristal.admin-bar:not(.bb-sfwd-aside)>.buddypanel{top:calc(var(--ae-top) + 32px)!important}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:20px;pointer-events:none;background:linear-gradient(90deg,rgba(150,200,255,.12),rgba(90,150,235,.04) 50%,rgba(60,120,220,.08)),rgba(5,16,42,.52);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.08);backdrop-filter:blur(18px) saturate(1.7) brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 26px 34px -26px rgba(170,215,255,.4),0 14px 40px -12px rgba(0,6,24,.7),0 0 22px -6px rgba(53,150,255,.22);transition:background .35s .16s}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;padding:1px;pointer-events:none;background:radial-gradient(120px 200px at var(--mx,50%) var(--my,0%),rgba(190,235,255,calc(.3 + var(--on,0)*.6)),transparent 72%),linear-gradient(165deg,rgba(150,210,255,.5),rgba(90,150,235,.13) 28%,rgba(90,150,235,.1) 70%,rgba(53,195,255,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* Logo: el símbolo siempre; el nombre aparece al abrir */
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-site-icon{flex:none;position:relative;height:64px;padding:0!important;display:flex!important;align-items:center;width:74px;justify-content:center}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-site-icon-link{display:flex}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-site-icon img{width:34px;max-width:34px!important;height:auto;filter:drop-shadow(0 0 10px rgba(53,175,255,.45));transition:filter .3s,transform .5s var(--ae-ease)}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-site-icon-link:hover img{filter:drop-shadow(0 0 16px rgba(53,195,255,.95));transform:scale(1.07)}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel #site-logo{display:block!important;position:absolute;left:74px;top:0;height:64px;padding:0!important;background:none!important;width:140px;opacity:0;visibility:hidden;transform:translateX(-10px);transition:opacity .2s,transform .4s var(--ae-ease),visibility .2s}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel #site-logo .site-title,.auren-cristal:not(.bb-sfwd-aside)>.buddypanel #site-logo a{display:flex;align-items:center;height:64px;margin:0}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel #site-logo img{width:132px!important;max-width:none!important;height:auto!important}
+
+/* Opciones */
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .side-panel-inner{flex:1 1 auto;min-height:0;height:auto!important;padding:8px 0 12px!important;overflow:hidden auto!important;scrollbar-width:none;position:relative;border-radius:0 0 20px 20px}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .side-panel-inner::-webkit-scrollbar{display:none}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu{position:relative;min-height:100%;height:100%;padding:0 12px!important;gap:4px;box-sizing:border-box}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li{min-height:0!important;flex:none;position:relative}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li:last-child{margin-top:auto}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li:not(.bb-menu-section)>a{position:relative;display:flex;align-items:center;width:100%;height:46px;padding:0!important;box-sizing:border-box;border-radius:14px!important;background:transparent!important;color:#cfdef5!important;overflow:hidden;font-size:14px;font-weight:500;transition:color .25s,background .25s,box-shadow .3s}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li>a>i:not(.bb-icon-angle-down){flex:none;min-width:50px!important;width:50px;margin:0!important;font-size:23px!important;color:#a9c1e6!important;text-align:center;transition:color .25s,filter .3s,transform .45s var(--ae-ease)}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li:not(.current-menu-item)>a:hover{color:#fff!important}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li:not(.current-menu-item):not(.bb-menu-section)>a:hover>i{color:var(--ae)!important;filter:drop-shadow(0 0 8px rgba(53,195,255,.65));transform:scale(1.08)}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.current-menu-item:not(.bb-menu-section)>a{color:#fff!important;background:linear-gradient(135deg,rgba(53,195,255,.34),rgba(22,104,255,.3))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(90,190,255,.42),0 8px 24px -8px rgba(40,150,255,.85)}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.current-menu-item:not(.bb-menu-section)>a>i:not(.bb-icon-angle-down){color:#fff!important;filter:drop-shadow(0 0 9px rgba(120,215,255,.9))}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>.current-menu-item::before{content:"";position:absolute;left:-12px;top:12px;width:3px;height:22px;border-radius:0 3px 3px 0;background:var(--ae);box-shadow:0 0 12px 1px var(--ae)}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li>a>span:not(.count){display:block!important;width:auto!important;margin:0!important;opacity:0;visibility:hidden;transform:translateX(-8px);line-height:1.3;transition:opacity .18s,transform .4s var(--ae-ease),visibility .18s!important}
+/* Secciones: línea cerrada, título abierta */
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.bb-menu-section{display:block!important;height:21px;min-height:0!important}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.bb-menu-section:first-child{height:0}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.bb-menu-section::after{content:"";position:absolute;left:15px;right:auto;top:10px;width:20px;height:1px;opacity:1;background:rgba(140,190,255,.28);transition:opacity .2s}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.bb-menu-section:first-child::after{opacity:0}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.bb-menu-section>a{display:block!important;position:absolute;left:0;bottom:3px;width:auto;padding:0 0 0 14px!important;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#7f9bc8!important;opacity:1;background:none!important;pointer-events:none}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.bb-menu-section>a>i{display:none!important}
+/* Globitos: ya no hacen falta, el nombre aparece dentro */
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel [data-balloon]::before,.auren-cristal:not(.bb-sfwd-aside)>.buddypanel [data-balloon]::after{display:none!important}
+/* Pastilla que se desliza */
+.auren-cristal .ae-pastilla-v{position:absolute;left:12px;right:12px;top:0;height:46px;border-radius:14px;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(170,215,255,.17),rgba(90,150,235,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(140,195,255,.12);transition:transform .5s var(--ae-ease),opacity .3s}
+
+/* Abierta */
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel:is(:hover,:has(:focus-visible)){width:272px!important}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel:is(:hover,:has(:focus-visible))::before{background:linear-gradient(90deg,rgba(150,200,255,.1),rgba(90,150,235,.03) 50%,rgba(60,120,220,.06)),rgba(5,14,38,.9)}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel:is(:hover,:has(:focus-visible)) :is(#site-logo,.buddypanel-menu>li>a>span:not(.count)){opacity:1!important;visibility:visible!important;transform:none!important;transition-delay:.24s!important}
+.auren-cristal:not(.bb-sfwd-aside)>.buddypanel:is(:hover,:has(:focus-visible)) .buddypanel-menu>li.bb-menu-section::after{opacity:0;transition-delay:.16s}
+
+/* La portada pasa por detrás de la barra en las páginas a todo lo ancho */
+.auren-cristal.bb-buddypanel.elementor-template-full-width:not(.bb-sfwd-aside):not(.register) .site:has([data-elementor-type="wp-page"]>.e-con:first-child),.auren-cristal.auren-en-sitio.bb-buddypanel:not(.register) .site{margin-left:0}
+.auren-cristal.bb-buddypanel.elementor-template-full-width:not(.bb-sfwd-aside) .site .site-content:has([data-elementor-type="wp-page"]>.e-con:first-child)~.bb-footer{padding-left:calc(var(--ap-total) + 30px)}
+.auren-cristal.bb-buddypanel:is(.elementor-template-full-width,.auren-en-sitio):not(.bb-sfwd-aside) .site-content [data-elementor-type="wp-page"]>.e-con{padding-inline-start:calc(var(--padding-inline-start,var(--padding-left,0px)) + var(--ap-total))!important}
+}
+@media(min-width:800px) and (prefers-reduced-motion:reduce){.auren-cristal>.buddypanel,.auren-cristal>.buddypanel *{transition:none!important}}
+@media(min-width:800px) and (prefers-reduced-transparency:reduce){.auren-cristal>.buddypanel::before{background:#071838!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(min-width:800px){.auren-cristal:not(.bb-sfwd-aside)>.buddypanel .buddypanel-menu>li.bb-menu-section:first-child>a{display:none!important}}
+
+/* Submenús del perfil: los controla el script para no cerrarse en la orilla */
+.auren-cristal #masthead #header-aside .user-wrap.ae-on>.sub-menu{opacity:1;visibility:visible;transform:none;transition-delay:0s!important}
+.auren-cristal #masthead .user-wrap.ae-js .sub-menu li.menupop .ab-sub-wrapper{display:none}
+.auren-cristal #masthead .user-wrap.ae-js .sub-menu li.menupop.ae-abre .ab-sub-wrapper{display:block;opacity:1!important;visibility:visible!important;animation:ae-entra .3s var(--ae-ease)}
+@keyframes ae-entra{from{opacity:0;transform:translateX(8px)}}
+.auren-cristal #masthead .user-wrap.ae-js>.sub-menu .sub-menu-inner>li:not(.ae-abre):hover>a{background:rgba(110,175,255,.06)!important}
+.auren-cristal #masthead .user-wrap.ae-js>.sub-menu .sub-menu-inner>li.ae-abre>a{background:rgba(110,175,255,.13)!important;color:#fff!important}
+.auren-cristal #masthead .user-wrap.ae-js>.sub-menu .sub-menu-inner>li.ae-abre>a>i{color:var(--ae)!important}
+/* La ventana de avance del perfil siempre queda por debajo del encabezado y no estorba con un menú abierto */
+.auren-cristal .profile_bit__details{z-index:600!important}
+.auren-cristal.ae-menu .profile_bit__details{visibility:hidden!important;pointer-events:none!important}
+.auren-cristal.ae-menu .profile_bit{pointer-events:none}
+.auren-cristal #masthead .user-wrap .sub-menu-inner>.logout-link{margin-top:17px}
+.auren-cristal #masthead .user-wrap .sub-menu-inner>.logout-link>a::before{top:-9px!important;background:rgba(130,185,255,.16)!important;border:0!important}
+.auren-cristal #masthead .user-wrap .sub-menu-inner>.logout-link,.auren-cristal #masthead .user-wrap .sub-menu-inner>.logout-link>a{overflow:visible!important}
+/* Lecciones: la lista empieza debajo del cristal */
+@media(min-width:800px){.auren-cristal.bb-sfwd-aside:not(.bb-sfwd-aside-off) .lms-topic-sidebar-data{top:84px!important;max-height:calc(100vh - 84px)!important}
+.auren-cristal.admin-bar.bb-sfwd-aside .lms-topic-sidebar-data{top:116px!important;max-height:calc(100vh - 116px)!important}
+.auren-cristal.bb-sfwd-aside .lms-topic-sidebar-data .lms-lessions-list{padding-top:20px}}
