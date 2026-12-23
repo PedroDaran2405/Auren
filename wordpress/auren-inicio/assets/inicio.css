@@ -3,10 +3,10 @@
 html:has(body.auren-inicio){background:var(--au-bg);scroll-behavior:auto}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
 body.auren-inicio{margin:0;background:var(--au-bg);color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.auren-inicio *,.auren-inicio *::before,.auren-inicio *::after{box-sizing:border-box}
+.auren-inicio :where(.elementor,.elementor *),.auren-inicio :where(.elementor *)::before,.auren-inicio :where(.elementor *)::after{box-sizing:border-box}
 .auren-inicio .elementor .e-con{max-width:100%}
-.auren-inicio p{margin:0}
-.auren-inicio .mfp-hide{display:none!important} /* Ventanas de BuddyBoss: su estilo no se carga aquí */.auren-inicio a{text-decoration:none}.auren-inicio img{max-width:100%;height:auto;vertical-align:middle}
+.auren-inicio :where(.elementor) p{margin:0}
+.auren-inicio .mfp-hide{display:none!important} /* Ventanas de BuddyBoss: su estilo no se carga aquí */.auren-inicio :where(.elementor) a{text-decoration:none}.auren-inicio :where(.elementor) img{max-width:100%;height:auto;vertical-align:middle}
 .auren-inicio ::selection{background:var(--au);color:#00101e}
 .auren-inicio :focus-visible{outline:2px solid var(--au);outline-offset:4px}
 
@@ -164,5 +164,6 @@ body.auren-inicio:not(.elementor-editor-active) .au-cover.is-3d{-webkit-mask-ima
 .auren-en-sitio .site-content{padding:0!important;background:var(--au-bg)}
 .auren-en-sitio .site-content>.container{max-width:none!important;width:100%;padding:0!important}
 .auren-en-sitio .site-content-grid{display:block!important;margin:0!important}
+.auren-en-sitio .site-content [data-elementor-type="wp-page"]{padding:0!important}
 .auren-en-sitio #page{overflow:visible!important}
 .auren-en-sitio .bb-footer{display:none!important} /* La página ya trae su propio pie */

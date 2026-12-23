@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Auren Inicio
  * Description: Scroll suave, animaciones y carruseles para las páginas de Auren hechas en Elementor. El contenido se edita en Elementor.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
-define('AUREN_INICIO_VERSION','1.1.0');
+define('AUREN_INICIO_VERSION','1.1.1');
 
 /** Only pages flagged with the _auren_landing field are affected. */
 function auren_inicio_is_landing() {
@@ -146,8 +146,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	/** wp auren-inicio html <id> [--usuario=<id>]: the page as a visitor would get it, compressed, to review a draft. */
 	WP_CLI::add_command( 'auren-inicio html', function ( $args, $opts ) {
 		$id = absint( $args[0] ?? 0 );
-		if ( '1' !== get_post_meta( $id, '_auren_landing', true ) ) {
-			WP_CLI::error( 'La página no está marcada como diseño Auren.' );
+		if ( 'page' !== get_post_type( $id ) || ( 'publish' !== get_post_status( $id ) && '1' !== get_post_meta( $id, '_auren_landing', true ) ) ) {
+			WP_CLI::error( 'Solo páginas publicadas o el borrador del diseño Auren.' );
 		}
 		wp_set_current_user( absint( $opts['usuario'] ?? 0 ) );
 		add_filter( 'posts_results', function ( $posts ) use ( $id ) {

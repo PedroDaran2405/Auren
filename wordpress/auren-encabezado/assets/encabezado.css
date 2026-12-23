@@ -1,0 +1,161 @@
+/* Auren · encabezado de cristal. El vidrio vive en una capa detrás (::before) para no afectar los desplegables. */
+.auren-cristal{--ae:#35c3ff;--ae2:#1685f0;--ae-alto:64px;--ae-top:12px;--ae-lado:14px;--ae-total:92px;--ae-ease:cubic-bezier(.2,.8,.2,1)}
+.auren-cristal #masthead{--bb-header-height:var(--ae-alto);background:none!important;border:0!important;box-shadow:none!important;padding:var(--ae-top) var(--ae-lado) 0!important;height:auto!important;pointer-events:none}
+.auren-cristal #masthead::before{display:none!important}
+.auren-cristal #masthead>*{pointer-events:auto}
+.auren-cristal #masthead>.site-header-container{position:relative;max-width:none!important;height:var(--ae-alto);padding:0 10px 0 12px!important;margin:0;isolation:isolate}
+.auren-cristal .bb-mobile-header-wrapper{background:none!important}
+
+/* Cristal */
+.auren-cristal #masthead>.site-header-container::before,.auren-cristal .bb-mobile-header::before,.auren-cristal .ae-vidrio{content:"";position:absolute;inset:0;z-index:-2;border-radius:20px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(150,200,255,.13),rgba(90,150,235,.05) 46%,rgba(60,120,220,.09)),rgba(5,16,42,.46);
+  -webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.08);backdrop-filter:blur(18px) saturate(1.7) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 18px 26px -20px rgba(170,215,255,.35),0 14px 40px -12px rgba(0,6,24,.7),0 0 22px -6px rgba(53,150,255,.22);transition:background .5s,box-shadow .5s}
+/* Canto de luz + reflejo que sigue al cursor */
+.auren-cristal #masthead>.site-header-container::after,.auren-cristal .bb-mobile-header::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;padding:1px;pointer-events:none;
+  background:radial-gradient(220px 90px at var(--mx,18%) var(--my,0%),rgba(190,235,255,calc(.35 + var(--on,0)*.6)),transparent 72%),linear-gradient(105deg,rgba(150,210,255,.5),rgba(90,150,235,.13) 28%,rgba(90,150,235,.1) 70%,rgba(53,195,255,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.auren-cristal .ae-luz{position:absolute;inset:0;z-index:-1;border-radius:20px;pointer-events:none;opacity:var(--on,0);transition:opacity .45s;background:radial-gradient(260px 120px at var(--mx,50%) var(--my,50%),rgba(90,180,255,.17),transparent 70%)}
+.auren-cristal.ae-baja #masthead>.site-header-container::before,.auren-cristal.ae-baja .bb-mobile-header::before{background:linear-gradient(180deg,rgba(150,200,255,.12),rgba(90,150,235,.03) 46%,rgba(60,120,220,.07)),rgba(4,12,34,.68)}
+
+/* Menú */
+.auren-cristal.buddypanel-logo #masthead #primary-navbar{justify-content:flex-start!important}
+.auren-cristal #masthead #site-navigation{margin:0;padding:0}
+.auren-cristal #masthead .primary-menu{position:relative;display:flex;align-items:center;gap:2px;overflow:visible}
+.auren-cristal #masthead .primary-menu>li{float:none;flex:none;padding:0!important;display:flex;align-items:center;margin:0}
+.auren-cristal #masthead .primary-menu>li>a{display:flex!important;align-items:center;gap:9px;height:42px;line-height:1;padding:0 16px;border-radius:13px;color:#dce8fa!important;font-size:14.500px;font-weight:500;letter-spacing:-.01em;position:relative;z-index:1;transition:color .3s}
+.auren-cristal #masthead .primary-menu>.menu-item-has-children>a{padding-right:34px}
+.auren-cristal #masthead .primary-menu>li>a::before,.auren-cristal #masthead .primary-menu>li>a::after{display:none!important}
+.auren-cristal #masthead .primary-menu>li>a>i{margin:0!important;font-size:21px!important;color:#9fb9de!important;transition:color .3s,transform .5s var(--ae-ease),filter .3s}
+.auren-cristal #masthead .primary-menu>li:hover>a,.auren-cristal #masthead .primary-menu>.current-menu-item>a,.auren-cristal #masthead .primary-menu>.current-menu-ancestor>a{color:#fff!important}
+.auren-cristal #masthead .primary-menu>li:hover>a>i,.auren-cristal #masthead .primary-menu>.current-menu-item>a>i{color:var(--ae)!important;filter:drop-shadow(0 0 8px rgba(53,195,255,.65))}
+.auren-cristal #masthead .primary-menu>li:hover>a>i{transform:translateY(-1px) scale(1.08)}
+.auren-cristal #masthead .primary-menu>.menu-item-has-children::after{right:12px!important;top:50%!important;margin-top:-9px;height:18px;line-height:18px!important;font-size:18px!important;color:#8fa9cf!important;z-index:2;pointer-events:none;transition:transform .4s var(--ae-ease),color .3s}
+.auren-cristal #masthead .primary-menu>.menu-item-has-children:hover::after{transform:rotate(180deg);color:var(--ae)!important}
+.auren-cristal #masthead .primary-menu>.current-menu-item::before{content:"";position:absolute;left:50%;bottom:9px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--ae);box-shadow:0 0 10px 1px var(--ae);z-index:2}
+.auren-cristal .ae-pastilla{position:absolute;left:0;top:50%;height:42px;margin-top:-21px;width:0;border-radius:13px;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(170,215,255,.17),rgba(90,150,235,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(140,195,255,.12),0 6px 18px -8px rgba(30,130,255,.6);transition:transform .5s var(--ae-ease),width .5s var(--ae-ease),opacity .3s}
+.auren-cristal #masthead #navbar-collapse .more-button{width:40px;height:42px;margin-top:11px;justify-content:center;border-radius:13px}
+.auren-cristal #masthead #navbar-collapse .more-button:hover{background:rgba(150,200,255,.12)}
+
+/* Desplegables */
+.auren-cristal #masthead #primary-navbar .primary-menu .menu-item>.ab-submenu,.auren-cristal #masthead .main-navigation #navbar-collapse>.sub-menu,.auren-cristal #masthead .user-wrap>.sub-menu,.auren-cristal #masthead .notification-dropdown,.auren-cristal #masthead .user-wrap .ab-sub-wrapper .ab-submenu{
+  background:linear-gradient(180deg,rgba(130,185,255,.11),rgba(60,120,220,.04) 40%),rgba(6,15,38,.84)!important;-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);
+  border:1px solid rgba(120,180,255,.2)!important;border-radius:18px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 26px 60px -14px rgba(0,4,18,.85),0 0 30px -10px rgba(53,150,255,.35)!important}
+.auren-cristal #masthead #primary-navbar .primary-menu .menu-item>.ab-submenu{padding:8px!important;top:calc(100% + 2px)!important;left:0;min-width:236px;transform:translateY(10px) scale(.98);transform-origin:24px 0;transition:opacity .28s,visibility .28s,transform .45s var(--ae-ease)!important}
+.auren-cristal #masthead #primary-navbar .primary-menu .menu-item:hover>.ab-submenu,.auren-cristal #masthead #primary-navbar .primary-menu .menu-item:focus-within>.ab-submenu{transform:none;opacity:1;visibility:visible}
+.auren-cristal #masthead .ab-submenu::before,.auren-cristal #masthead .sub-menu::before,.auren-cristal #masthead .notification-dropdown::before,.auren-cristal #masthead .ab-sub-wrapper::before,.auren-cristal #masthead .ab-sub-wrapper::after{border:0!important;box-shadow:none!important;background:none!important;width:auto!important;height:12px!important;left:0!important;right:0!important;top:-12px!important;transform:none!important}
+.auren-cristal #masthead #primary-navbar .primary-menu .menu-item>.ab-submenu .bb-sub-menu{background:none!important;max-width:none!important;padding:0!important;overflow:visible!important;max-height:none!important}
+.auren-cristal #masthead #primary-navbar .bb-sub-menu .menu-item a{display:flex!important;align-items:center;gap:12px;padding:9px 12px!important;margin:0!important;min-height:42px;border-radius:12px;color:#cfdef5!important;font-size:14px;background:none!important;transition:background .25s,color .25s,padding .35s var(--ae-ease)}
+.auren-cristal #masthead #primary-navbar .bb-sub-menu .menu-item a>i{display:flex!important;align-items:center;justify-content:center;width:32px;height:32px;margin:0!important;flex:none;border-radius:10px;font-size:18px!important;color:var(--ae)!important;background:rgba(53,150,255,.13);box-shadow:inset 0 0 0 1px rgba(90,170,255,.2)}
+.auren-cristal #masthead #primary-navbar .primary-menu .menu-item>.ab-submenu .bb-sub-menu .menu-item a:hover{background:rgba(110,175,255,.13)!important;color:#fff!important;padding-left:16px!important}
+
+.auren-cristal #masthead .user-wrap>.sub-menu,.auren-cristal #masthead .notification-dropdown{right:0!important;top:calc(100% + 10px)!important}
+.auren-cristal #masthead .user-wrap>.sub-menu .wrapper,.auren-cristal #masthead .user-wrap .sub-menu-inner{background:none!important}
+.auren-cristal #masthead .user-wrap>.sub-menu .sub-menu-inner{width:248px;padding:8px!important;overflow:visible!important;max-height:none!important}
+.auren-cristal #masthead .user-wrap>.sub-menu a{border-radius:12px;color:#cfdef5!important;font-size:14px;padding:11px 12px;margin:0;background:none;transition:background .25s,color .25s}
+.auren-cristal #masthead .user-wrap>.sub-menu li:hover>a,.auren-cristal #masthead .user-wrap>.sub-menu a:hover{background:rgba(110,175,255,.13)!important;color:#fff!important}
+.auren-cristal #masthead .user-wrap>.sub-menu a>i{color:#8fb0de!important;font-size:19px!important;margin-right:9px!important}
+.auren-cristal #masthead .user-wrap>.sub-menu li:hover>a>i{color:var(--ae)!important}
+.auren-cristal #masthead .user-wrap>.sub-menu .user-link{align-items:center;height:auto;border-bottom:1px solid rgba(130,185,255,.14)!important;border-radius:12px 12px 4px 4px;padding:10px 12px 14px!important;margin-bottom:8px}
+.auren-cristal #masthead .user-wrap>.sub-menu .user-link .user-name{color:#fff!important;font-size:15px}
+.auren-cristal #masthead .user-wrap>.sub-menu .user-mention{color:#8ea6cc!important}
+.auren-cristal #masthead .user-wrap .ab-sub-wrapper{width:226px;left:-226px;padding-right:12px;background:none!important}
+.auren-cristal #masthead .user-wrap .ab-sub-wrapper .ab-submenu{padding:8px!important}
+.auren-cristal #masthead .user-wrap .ab-sub-wrapper::before{left:auto!important;right:0!important;width:14px!important;height:100%!important;top:0!important}
+.auren-cristal #masthead .notification-dropdown{overflow:hidden}
+.auren-cristal #masthead .notification-header{border-color:rgba(130,185,255,.14)!important;background:none!important}
+.auren-cristal #masthead .notification-header .title{color:#fff!important}
+.auren-cristal #masthead .notification-footer{border-color:rgba(130,185,255,.14)!important;background:rgba(110,175,255,.05)!important}
+.auren-cristal #masthead .notification-list li{border-color:rgba(130,185,255,.1)!important}
+.auren-cristal #masthead .notification-list li:hover{background:rgba(110,175,255,.08)!important}
+
+/* Botones redondos */
+.auren-cristal #masthead .header-aside-inner{gap:8px;height:var(--ae-alto)}
+.auren-cristal #masthead .header-aside-inner>*{padding:0!important;margin:0!important}
+.auren-cristal #masthead .header-aside .notification-link{width:42px;height:var(--ae-alto);justify-content:center;position:relative}
+.auren-cristal #masthead .header-aside .notification-link>span{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(180deg,rgba(150,200,255,.13),rgba(90,150,235,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 0 0 1px rgba(130,185,255,.12);transition:background .3s,box-shadow .3s,transform .45s var(--ae-ease)}
+.auren-cristal #masthead .header-aside .notification-link:hover>span,.auren-cristal #masthead .header-aside .selected>.notification-link>span{background:linear-gradient(180deg,rgba(90,185,255,.3),rgba(40,120,240,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(90,190,255,.4),0 8px 22px -8px rgba(40,150,255,.8);transform:translateY(-1px)}
+.auren-cristal #masthead .header-aside .notification-link i{font-size:21px;color:#d5e5fb!important}
+.auren-cristal #masthead .header-aside .notification-link .count{top:-5px!important;right:-7px!important;min-width:19px;height:19px;padding:0 5px!important;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:10px!important;font-weight:700;line-height:1!important;color:#fff;background:linear-gradient(135deg,#35c3ff,#1668ff)!important;box-shadow:0 0 0 2px #071738,0 3px 12px rgba(40,140,255,.8)!important}
+
+/* Perfil */
+.auren-cristal #masthead .user-wrap>.user-link{height:var(--ae-alto);gap:8px;color:#fff!important;font-weight:600;font-size:14px;padding:0 0 0 8px}
+.auren-cristal #masthead .user-wrap>.user-link>i{margin:0!important;color:#8fa9cf!important;font-size:20px!important;transition:transform .4s var(--ae-ease)}
+.auren-cristal #masthead .user-wrap:hover>.user-link>i{transform:rotate(180deg)}
+.auren-cristal #masthead .user-link>img{box-sizing:border-box;width:42px!important;height:42px!important;max-width:42px!important;flex:none;object-fit:cover;border-radius:14px!important;padding:2px;background:linear-gradient(140deg,#8fe0ff,#1685f0 45%,#0a2f74 70%,#35c3ff);box-shadow:0 6px 18px -6px rgba(40,140,255,.8);transition:box-shadow .3s,transform .45s var(--ae-ease)}
+.auren-cristal #masthead .user-wrap:hover>.user-link>img{transform:translateY(-1px);box-shadow:0 8px 24px -5px rgba(53,175,255,1)}
+
+/* Nivel */
+.auren-cristal #header-aside .auren-gami{width:auto;flex:none;height:42px;gap:8px;justify-content:flex-start}
+.auren-cristal #header-aside .auren-gami__level,.auren-cristal #masthead .auren-gami__credits{height:42px;border-radius:14px;background:linear-gradient(180deg,rgba(150,200,255,.13),rgba(90,150,235,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 0 0 1px rgba(130,185,255,.12);box-sizing:border-box}
+.auren-cristal #header-aside .auren-gami__level{position:relative;width:212px;flex:none;gap:10px;padding:0 12px 0 5px;outline-offset:3px;transition:box-shadow .35s}
+.auren-cristal #header-aside .auren-gami__level:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(90,190,255,.4),0 8px 24px -8px rgba(40,150,255,.7)}
+.auren-cristal #header-aside .auren-gami__medal{width:32px;height:32px;border-radius:10px;font-size:18px;color:#fff;background:linear-gradient(145deg,#5fd6ff,#1a7df2 55%,#0b3fa8);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 10px -4px rgba(0,20,80,.6),0 0 16px -2px rgba(53,175,255,.85);text-shadow:0 1px 5px rgba(0,30,110,.8)}
+.auren-cristal #header-aside img.auren-gami__medal{background:none;box-shadow:none;filter:drop-shadow(0 0 8px rgba(53,175,255,.7))}
+.auren-cristal #header-aside .auren-gami__info{position:relative;flex:1;width:auto;gap:7px}
+.auren-cristal #header-aside .auren-gami__name{max-width:calc(100% - 34px);font-size:12px;line-height:13px;font-weight:600;color:#fff}
+.auren-cristal .ae-pct{position:absolute;right:0;top:0;font-size:11px;line-height:13px;font-weight:700;color:var(--ae);font-variant-numeric:tabular-nums}
+.auren-cristal #header-aside .auren-gami__track{position:relative;height:6px;border-radius:6px;overflow:visible;background:rgba(1,8,26,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.09)}
+.auren-cristal #header-aside .auren-gami__fill{position:relative;min-width:6px;border-radius:6px;background:linear-gradient(90deg,#1461ff,#22a5ff 60%,#8df0ff);box-shadow:0 0 12px rgba(53,175,255,.75);transition:width 1.2s var(--ae-ease);overflow:hidden}
+.auren-cristal #header-aside .auren-gami__fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:translateX(-110%);animation:ae-brillo 4.200s ease-in-out 1s infinite}
+@keyframes ae-brillo{0%{transform:translateX(-110%)}38%,100%{transform:translateX(110%)}}
+.auren-cristal #masthead .auren-gami__credits{width:auto;flex:none;gap:8px;margin:0;padding:0 13px 0 6px}
+.auren-cristal #header-aside .auren-gami__coin{width:30px;height:30px;filter:drop-shadow(0 0 7px rgba(53,175,255,.55));transition:transform .8s var(--ae-ease)}
+.auren-cristal #header-aside .auren-gami__credits:hover .auren-gami__coin{transform:rotateY(360deg)}
+.auren-cristal #header-aside .auren-gami__balance{font-size:14px;color:#fff}
+.auren-cristal #masthead .auren-gami__tooltip,.auren-cristal .ae-ficha{background:linear-gradient(180deg,rgba(130,185,255,.11),transparent 50%),#081532;border:1px solid rgba(120,180,255,.22);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px -10px rgba(0,4,18,.85)}
+.auren-cristal .ae-ficha{position:absolute;top:calc(100% + 13px);left:0;width:268px;box-sizing:border-box;padding:16px;border-radius:18px;opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:40px 0;transition:opacity .28s,visibility .28s,transform .45s var(--ae-ease);z-index:30;white-space:normal;line-height:1.4;pointer-events:none}
+.auren-cristal .auren-gami__level:hover .ae-ficha,.auren-cristal .auren-gami__level:focus .ae-ficha{opacity:1;visibility:visible;transform:none}
+.ae-ficha small{display:block;font-size:11px;color:#8ea6cc;margin-bottom:3px}.ae-ficha b{display:block;font-size:17px;color:#fff;font-weight:700;letter-spacing:-.02em}.ae-ficha p{margin:12px 0 0!important;font-size:13px;color:#cfdef5}.ae-ficha p strong{color:var(--ae)}
+
+/* Entrar / registrarse */
+.auren-cristal #masthead .bb-header-buttons{display:flex;align-items:center;gap:8px}
+.auren-cristal #masthead .bb-header-buttons a.button{height:42px;line-height:1;display:flex;align-items:center;padding:0 18px!important;margin:0!important;border-radius:14px!important;font-size:14px;font-weight:600;color:#fff!important;transition:box-shadow .35s,transform .45s var(--ae-ease),background .3s}
+.auren-cristal #masthead .signin-button{background:rgba(150,200,255,.08)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 0 0 1px rgba(130,185,255,.16)!important}
+.auren-cristal #masthead .signup{border:0!important;background:linear-gradient(135deg,#35c3ff,#1668ff)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 24px -4px rgba(53,160,255,.9)!important}
+.auren-cristal #masthead .bb-header-buttons a.button:hover{transform:translateY(-1px)}
+.auren-cristal #masthead .signup:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 34px 0 rgba(53,175,255,1)!important}
+
+/* El contenido empieza debajo; en las páginas de Elementor a todo lo ancho, la primera sección sube y se ve a través del cristal */
+.auren-cristal.sticky-header .site-content{padding-top:var(--ae-total)!important}
+.auren-cristal.elementor-template-full-width:not(.auren-inicio) .site-content:has([data-elementor-type="wp-page"]>.e-con:first-child){padding-top:0!important}
+.auren-cristal.elementor-template-full-width:not(.auren-inicio) .site-content [data-elementor-type="wp-page"]>.e-con:first-child{padding-block-start:calc(var(--padding-block-start,var(--padding-top,0px)) + var(--ae-total) - 12px)!important}
+.auren-cristal.auren-inicio .site-content{padding-top:0!important}
+
+/* Celular */
+@media(max-width:799px){
+.auren-cristal{--ae-alto:58px;--ae-top:10px;--ae-lado:10px;--ae-total:80px}
+.auren-cristal .bb-mobile-header{position:relative;height:var(--ae-alto)!important;padding:0 6px!important;isolation:isolate;background:none!important}
+.auren-cristal .bb-mobile-header::before,.auren-cristal .bb-mobile-header::after{border-radius:18px}
+.auren-cristal .bb-mobile-header .header-aside{display:flex;align-items:center;gap:6px;padding:0!important}
+.auren-cristal .bb-mobile-header .header-aside>*{padding:0!important;margin:0!important}
+.auren-cristal .bb-mobile-header .notification-link{height:var(--ae-alto)!important;width:38px!important}
+.auren-cristal .bb-mobile-header .notification-link>span{width:38px!important;height:38px!important;border-radius:12px!important}
+.auren-cristal .bb-mobile-header .auren-gami{width:auto;flex:none}
+.auren-cristal #masthead .bb-mobile-header .auren-gami__credits{width:auto;height:38px;padding:0 10px 0 5px;gap:6px;border-radius:12px}
+}
+@media(max-width:1380px){.auren-cristal #header-aside .auren-gami__level{width:176px}.auren-cristal #masthead .primary-menu>li>a{padding:0 12px}}
+@media(max-width:1200px){.auren-cristal #header-aside .auren-gami{width:auto;flex:none}}
+@media(prefers-reduced-transparency:reduce){.auren-cristal #masthead>.site-header-container::before,.auren-cristal .bb-mobile-header::before{background:#071838;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.auren-cristal #masthead *,.auren-cristal #masthead *::before,.auren-cristal #masthead *::after{transition:none!important;animation:none!important}}
+
+/* Ajustes finos sobre el tema */
+.auren-cristal #masthead .sub-menu-inner,.auren-cristal #masthead .sub-menu-inner li,.auren-cristal #masthead .ab-submenu,.auren-cristal #masthead .ab-submenu li{list-style:none!important}
+.auren-cristal #masthead #primary-navbar .bb-sub-menu>.menu-item{padding:0!important;margin:0!important;float:none}
+.auren-cristal #masthead .primary-menu>li,.auren-cristal #masthead .primary-menu>li>a{border:0!important;box-shadow:none!important}
+.auren-cristal #masthead .user-wrap .sub-menu .sub-menu-inner{overflow:hidden auto!important;max-height:calc(100vh - 130px)!important;scrollbar-width:thin;scrollbar-color:rgba(120,180,255,.3) transparent}
+.auren-cristal #masthead .user-wrap .ab-sub-wrapper .ab-submenu{background:linear-gradient(180deg,rgba(130,185,255,.1),transparent 40%),#081532!important}
+.auren-cristal #masthead .notification-list .bs-item-wrap,.auren-cristal #masthead .notification-list .bs-item-wrap .notification-content{background:none!important;color:#a9bddd!important}
+.auren-cristal #masthead .notification-header .mark-read-all,.auren-cristal #masthead .notification-footer a,.auren-cristal #masthead .notification-footer a i{color:var(--ae)!important}
+.auren-cristal #masthead .header-aside{flex:none;margin-left:auto}
+.auren-cristal #masthead #site-navigation{flex:1 1 0;min-width:0}
+.auren-cristal #masthead .bb-header-buttons a.button{white-space:nowrap}
+.auren-cristal:not(.logged-in) #masthead .primary-menu>li>a{padding:0 11px;gap:7px;font-size:14px}
+.auren-cristal:not(.logged-in) #masthead .primary-menu>.menu-item-has-children>a{padding-right:30px}
+.auren-cristal #masthead .woocommerce-mini-cart__empty-message{background:none!important;color:#a9bddd!important;border:0!important;box-shadow:none!important}
+/* Foros: la imagen de portada también sube detrás del cristal */
+.auren-cristal.sticky-header #masthead~.site-content .bs-forums-banner{margin-top:calc(var(--ae-total)*-1)!important;padding-top:calc(var(--ae-total) + 26px)!important}
+/* Registro y acceso no muestran encabezado: no se reserva su espacio */
+.auren-cristal.sticky-header.registration .site-content,.auren-cristal.sticky-header.activation .site-content{padding-top:0!important}
+/* Landing con sesión iniciada en celular: aire bajo el encabezado */
+@media(max-width:799px){.auren-cristal.auren-en-sitio .site-content [data-elementor-type="wp-page"]{padding-top:34px!important}}
