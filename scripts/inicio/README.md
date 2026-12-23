@@ -10,5 +10,8 @@
 **Desde que se edita en Elementor, la página del sitio es la versión buena.** No volver a cargar la
 plantilla con `--reemplazar`: borraría lo editado. `wp auren-inicio html <id>` entrega el borrador para revisarlo.
 
+Quien tiene sesión iniciada ve la página con el encabezado y la barra lateral de BuddyBoss; la barra azul y el
+menú propios (`au-barra`, `au-nav`) son solo para visitantes. El editor de Elementor siempre muestra todo.
+
 `arte/` contiene las fuentes de las imágenes y `arte/final/` lo que se subió a Medios.
 Los textos, cifras, reseñas y videos son de muestra y se deben sustituir por datos reales antes de publicar.

@@ -9,8 +9,9 @@ function start(){
   if(!body.classList.contains('auren-inicio')||body.classList.contains('elementor-editor-active'))return;
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,lenis=null,ticks=[];
   function frame(t){if(lenis)lenis.raf(t);for(var i=0;i<ticks.length;i++)ticks[i](t);requestAnimationFrame(frame);}
-  if(!calm&&window.Lenis){lenis=new window.Lenis({lerp:.085,wheelMultiplier:1,smoothWheel:true,prevent:function(n){return n.closest&&n.closest('[data-lenis-prevent]');}});}
-  function go(el){var y=el.getBoundingClientRect().top+scrollY-60;if(lenis)lenis.scrollTo(y,{duration:1.5});else scrollTo({top:y,behavior:calm?'auto':'smooth'});}
+  if(!calm&&window.Lenis){lenis=new window.Lenis({lerp:.085,wheelMultiplier:1,smoothWheel:true,prevent:function(n){return n.closest&&n.closest('[data-lenis-prevent],.buddypanel,.bb-mobile-panel-wrapper,.site-header .sub-menu,.notification-dropdown,#wpadminbar,.mfp-wrap');}});}
+  var head=body.classList.contains('auren-en-sitio')&&document.getElementById('masthead');
+  function go(el){var y=el.getBoundingClientRect().top+scrollY-(head?head.offsetHeight+16:60);if(lenis)lenis.scrollTo(y,{duration:1.5});else scrollTo({top:y,behavior:calm?'auto':'smooth'});}
 
   // Enlaces internos y menú
   var burger=document.querySelector('.au-burger');

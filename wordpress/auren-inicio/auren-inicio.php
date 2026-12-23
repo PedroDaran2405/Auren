@@ -2,18 +2,43 @@
 /**
  * Plugin Name: Auren Inicio
  * Description: Scroll suave, animaciones y carruseles para las páginas de Auren hechas en Elementor. El contenido se edita en Elementor.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
-define('AUREN_INICIO_VERSION','1.0.0');
+define('AUREN_INICIO_VERSION','1.1.0');
 
 /** Only pages flagged with the _auren_landing field are affected. */
 function auren_inicio_is_landing() {
     $id=is_singular() ? get_queried_object_id() : 0;
     return $id && get_post_meta($id,'_auren_landing',true)==='1';
 }
+
+/** Signed-in people see the page inside the community: BuddyBoss header and side panel. The Elementor editor always shows the whole page. */
+function auren_inicio_in_site() {
+    if(!is_user_logged_in() || !auren_inicio_is_landing()){ return false; }
+    return !isset($_GET['elementor-preview']) && defined('ELEMENTOR_PATH') && is_readable(ELEMENTOR_PATH.'modules/page-templates/templates/header-footer.php');
+}
+
+/** Runs after Elementor (11): same content, printed between the theme header and footer. */
+add_filter('template_include',static function($template) {
+    return auren_inicio_in_site() ? ELEMENTOR_PATH.'modules/page-templates/templates/header-footer.php' : $template;
+},99);
+
+/** Elementor would store one copy of the page for everybody; this page differs for visitors and members. */
+add_filter('pre_option_elementor_element_cache_ttl',static function($value) {
+    return did_action('wp') && auren_inicio_is_landing() ? 'disable' : $value;
+});
+
+/** The page's own top bar and menu are for visitors only. They are found by class, so they can be renamed or moved. */
+add_filter('elementor/frontend/container/should_render',static function($render,$element) {
+    if(!$render || !auren_inicio_in_site()){ return $render; }
+    $data=$element->get_raw_data();
+    $classes=' '.($data['settings']['css_classes'] ?? '').' ';
+    foreach($data['elements'] ?? array() as $child){ if(str_contains(' '.($child['settings']['css_classes'] ?? '').' ',' au-barra ')){ $classes.='au-barra '; } }
+    return !str_contains($classes,' au-nav ') && !str_contains($classes,' au-barra ');
+},10,2);
 
 /** Private link: lets the owner see an unpublished landing page on any device. */
 function auren_inicio_preview_ok() {
@@ -58,6 +83,10 @@ add_filter('page_row_actions',static function($actions,$post) {
 
 add_filter('body_class',static function($classes) {
     if(auren_inicio_is_landing()){ $classes[]='auren-inicio'; }
+    if(auren_inicio_in_site()){
+        $classes=array_diff($classes,array('page-template-elementor_canvas'));
+        $classes[]='auren-en-sitio';
+    }
     return $classes;
 });
 
@@ -75,7 +104,7 @@ add_action('wp_enqueue_scripts',static function() {
 
 /** The theme and community styles would override what is set in Elementor, so they stay out of this page. */
 function auren_inicio_clean_styles() {
-    if(!auren_inicio_is_landing()){ return; }
+    if(!auren_inicio_is_landing() || auren_inicio_in_site()){ return; }
     foreach(wp_styles()->queue as $handle){
         if(!preg_match('/^(elementor|auren-|widget-|e-|swiper|google-fonts|admin-bar|dashicons|editor|font-awesome|cookie)/',$handle)){ wp_dequeue_style($handle); }
     }
@@ -114,13 +143,13 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		WP_CLI::success( count( $doc->get_elements_data() ) . ' secciones cargadas. Estado: ' . get_post_status( $id ) );
 	} );
 
-	/** wp auren-inicio html <id>: the page as a visitor would get it, compressed, to review a draft. */
-	WP_CLI::add_command( 'auren-inicio html', function ( $args ) {
+	/** wp auren-inicio html <id> [--usuario=<id>]: the page as a visitor would get it, compressed, to review a draft. */
+	WP_CLI::add_command( 'auren-inicio html', function ( $args, $opts ) {
 		$id = absint( $args[0] ?? 0 );
 		if ( '1' !== get_post_meta( $id, '_auren_landing', true ) ) {
 			WP_CLI::error( 'La página no está marcada como diseño Auren.' );
 		}
-		wp_set_current_user( 0 );
+		wp_set_current_user( absint( $opts['usuario'] ?? 0 ) );
 		add_filter( 'posts_results', function ( $posts ) use ( $id ) {
 			foreach ( $posts as $post ) {
 				if ( (int) $post->ID === $id ) { $post->post_status = 'publish'; }

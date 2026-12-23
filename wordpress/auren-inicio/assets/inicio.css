@@ -159,3 +159,10 @@ body.auren-inicio:not(.elementor-editor-active) .au-cover.is-3d{-webkit-mask-ima
 .auren-inicio .au-side{position:static}.au-cover-ctl{display:flex;justify-content:center;gap:16px;width:100%;margin-top:24px}
 }
 @media(min-width:768px){.au-cover-ctl{display:contents}}
+
+/* Con sesión iniciada: la página va dentro de la comunidad, con el encabezado y la barra lateral de BuddyBoss */
+.auren-en-sitio .site-content{padding:0!important;background:var(--au-bg)}
+.auren-en-sitio .site-content>.container{max-width:none!important;width:100%;padding:0!important}
+.auren-en-sitio .site-content-grid{display:block!important;margin:0!important}
+.auren-en-sitio #page{overflow:visible!important}
+.auren-en-sitio .bb-footer{display:none!important} /* La página ya trae su propio pie */
