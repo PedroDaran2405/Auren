@@ -104,10 +104,15 @@ export class AurenApi {
       if (body !== undefined) headers['Content-Type'] = 'application/json';
       if (this.options.token) headers.Authorization = `Bearer ${this.options.token}`;
       else if (this.options.nonce) headers['X-WP-Nonce'] = this.options.nonce;
-      const response = await (this.options.fetcher ?? fetch)(this.base + path.slice(1),{
+      const go=()=>(this.options.fetcher ?? fetch)(this.base + path.slice(1),{
         method, headers, body:body === undefined ? undefined : JSON.stringify(body), signal:controller.signal,
         credentials:this.options.token ? 'omit' : 'same-origin',cache:'no-store',redirect:'error'
       });
+      let response = await go();
+      // The web server itself (not WordPress) can drop a request for a moment. Only requests that are safe to repeat are repeated.
+      for(let turn=1;turn<4&&(method==='GET'||path==='/auth/start')&&[502,503,504].includes(response.status)&&!response.headers.get('content-type')?.includes('application/json');turn++){
+        await new Promise(done=>setTimeout(done,turn*400));if(controller.signal.aborted)break;response=await go();
+      }
       const isJson = response.headers.get('content-type')?.includes('application/json');
       const data = isJson ? await response.json() : null;
       if (response.status === 401 || response.status === 403) this.invalidateReads();
@@ -214,6 +219,7 @@ function publicMessage(code:string,status:number) {
   if (code === 'duplicate_request') return 'Esta solicitud ya se utilizó. Actualiza para comprobar lo guardado.';
   if (code === 'action_forbidden') return 'Tu cuenta no tiene permiso para realizar esta acción.';
   if (code === 'invalid_image') return 'Usa una foto JPG, PNG o WebP de hasta 6 MB.';
+  if (status === 502 || status === 503 || status === 504) return 'El sitio de Auren no respondió. Espera unos segundos e intenta de nuevo.';
   if (status === 429) return 'Espera un momento antes de volver a intentar.';
   return 'No pudimos completar la solicitud. Intenta de nuevo en un momento.';
 }

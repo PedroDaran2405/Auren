@@ -12,6 +12,8 @@ Diseño nuevo alineado al sitio (azul profundo, cristal, barra inferior flotante
 - Avisos de GamiPress y BuddyBoss traducidos al mostrarse.
 - `wp auren-app leer` y `wp auren-app guardar` prueban rutas desde la consola; el segundo solo acepta cuentas de muestra.
 
+- **503 intermitente (24 dic):** los procesos nuevos de PHP-FPM se caían con SIGSEGV en el servicio compartido por todos los dominios (`plesk-php83-fpm`); el teléfono recibía 503 antes de llegar a WordPress. aurenfx.com pasó a `plesk-php83-fpm-dedicated` (misma versión, 8.3.38): 18 de 18 peticiones en frío correctas, frente a 6 de 9 caídas antes. La causa exacta dentro de PHP no se identificó. La app repite lecturas e inicio de acceso ante un 502/503/504 del servidor; nunca repite escrituras.
+
 Vista previa en el iPhone: flujo `.eas/workflows/expo-go-preview.yml`. Expo Go no recibe notificaciones push.
 
 Versión **0.7.0**, en **https://www.aurenfx.com/?auren_app=1**. La entrega añade el diseño inspirado en los conceptos, marca original y gamificación nativa compartida con el encabezado web. Ver [GAMIFICATION](GAMIFICATION.md) para edición de niveles, auditoría y límites de contenido.
