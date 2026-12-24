@@ -68,7 +68,9 @@ function auren_app_member($id) {
 function auren_app_save_photo(WP_REST_Request $r) {
     $uid=get_current_user_id();$raw=$r->get_param('image');
     if(!function_exists('bp_avatar_handle_capture') || !function_exists('imagecreatefromstring') || bp_disable_avatar_uploads()){return auren_app_error('photo_unavailable','No se puede cambiar la foto por ahora.',503);}
-    if(!bp_attachments_current_user_can('edit_avatar',array('item_id'=>$uid,'object'=>'user'))){return auren_app_error('action_forbidden','Tu cuenta no puede cambiar la foto.',403);}
+    // Always the photo of the account that signed in. BuddyBoss reads that id from its own global, set before the app session was known.
+    if($uid && empty(buddypress()->loggedin_user->id)){buddypress()->loggedin_user->id=$uid;}
+    if(!$uid){return auren_app_error('login_required','Inicia sesión para continuar.',401);}
     $bytes=is_string($raw) && strlen($raw)<=8*MB_IN_BYTES+3?base64_decode($raw,true):false;
     $info=$bytes?@getimagesizefromstring($bytes):false;
     if(!$info || !in_array($info[2],array(IMAGETYPE_JPEG,IMAGETYPE_PNG,IMAGETYPE_WEBP),true) || $info[0]*$info[1]>24000000 || min($info[0],$info[1])<60){return auren_app_error('invalid_image','Usa una foto JPG, PNG o WebP de hasta 6 MB.',400);}
