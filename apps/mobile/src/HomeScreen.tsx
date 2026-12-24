@@ -1,21 +1,29 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Activity, Course, GamiAchievement, Identity } from '@auren/api-client';
-import { Bell, BookOpen, ChevronRight, MessageCircle, ShieldCheck, UserRound, Users } from './icons';
-import { ActivityCard, CourseCard, colors as c, font, u } from './ui';
-import { NextAchievement, RankCard } from './Gamification';
-type Tab='Inicio'|'Cursos'|'Comunidad'|'Avisos'|'Perfil';
-export default function HomeScreen({user,course,posts,communityError,busy,onTab,onSpaces,onCourse,onResume,onPost,onLevel,onAchievement}:{user:Identity;course?:Course;posts:Activity[];communityError:string;busy:boolean;onTab:(tab:Tab)=>void;onSpaces:(section:'groups'|'forums')=>void;onCourse:(id:number)=>void;onResume:(id:number)=>void;onPost:(id:number)=>void;onLevel:()=>void;onAchievement:(item:GamiAchievement)=>void}) {
- const shortcuts=[{title:'Mis cursos',action:()=>onTab('Cursos'),icon:BookOpen},...(user.capabilities.groups?[{title:'Mis grupos',action:()=>onSpaces('groups'),icon:Users}]:[]),...(user.capabilities.forums?[{title:'Foros',action:()=>onSpaces('forums'),icon:MessageCircle}]:[]),{title:'Mis avisos',action:()=>onTab('Avisos'),icon:Bell}];
- return <View style={[u.stack,{gap:16}]}>
-  <View style={{gap:3}}><Text accessibilityRole="header" style={s.greeting}>Hola, {user.name.split(' ')[0]}.</Text><Text style={u.body}>Sigamos donde te quedaste.</Text></View>
-  <View style={u.between}><Text style={u.sectionTitle}>Continúa aprendiendo</Text><Pressable accessibilityRole="button" accessibilityLabel="Ver mis cursos" onPress={()=>onTab('Cursos')} hitSlop={10}><ChevronRight size={23} color={c.text}/></Pressable></View>
-  {course?<CourseCard course={course} hero onPress={()=>onCourse(course.id)} onContinue={()=>onResume(course.id)}/>:!busy&&<View style={s.panel}><BookOpen size={30} color={c.mint}/><Text style={u.sectionTitle}>Tu ruta está por comenzar</Text><Text style={u.body}>Los cursos disponibles para tu cuenta aparecerán aquí.</Text></View>}
-  <RankCard rank={user.gamification?.rank} onPress={onLevel}/>
-  <NextAchievement data={user.gamification} onPress={onAchievement}/>
-  <View style={{gap:12}}><Text style={u.sectionTitle}>Accesos rápidos</Text><View style={[u.row,{gap:8,alignItems:'stretch'}]}>{shortcuts.map(({title,action,icon:Icon})=><Pressable key={title} accessibilityRole="button" accessibilityLabel={title} onPress={action} style={({pressed})=>[s.shortcut,pressed&&{backgroundColor:c.raised}]}><Icon size={26} color={c.mint} strokeWidth={1.7}/><Text numberOfLines={1} style={s.shortcutLabel}>{title}</Text></Pressable>)}</View></View>
-  {user.capabilities.community&&<><View style={u.between}><Text style={u.sectionTitle}>En la comunidad</Text><Pressable accessibilityRole="button" onPress={()=>onTab('Comunidad')} hitSlop={8}><Text style={u.link}>Ver todo →</Text></Pressable></View>{posts.slice(0,2).map(item=><ActivityCard key={item.id} item={item} onPress={()=>onPost(item.id)}/>)}{!posts.length&&!busy&&<View style={s.panel}><Text style={u.body}>{communityError||'Las novedades de tu comunidad aparecerán aquí.'}</Text></View>}</>}
-  <View style={[u.row,{gap:10,paddingVertical:8}]}><ShieldCheck size={19} color={c.muted}/><Text style={[u.caption,{flex:1}]}>Tu progreso se guarda en Auren y te acompaña en la web y en la app.</Text></View>
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import type { Activity, BlogCard, Course, Identity, Ruta } from '@auren/api-client';
+import { ChevronRight } from './icons';
+import { ActivityCard, Avatar, Button, CourseArt, ProgressBar, colors as c, font, u } from './ui';
+import { Glass, Press } from './glass';
+import { StepsCard } from './StepsScreen';
+import { BlogTile } from './BlogScreens';
+import { art, guides, type GuideId } from './inversiones';
+type Props={user:Identity;ruta:Ruta|null;course?:Course;posts:Activity[];articles:BlogCard[];communityError:string;busy:boolean;onCourses:()=>void;onCommunity:()=>void;onSteps:()=>void;onGuide:(id:GuideId)=>void;onInvest:()=>void;onSignals:()=>void;onBlog:()=>void;onArticle:(x:BlogCard)=>void;onCourse:(id:number)=>void;onResume:(id:number)=>void;onPost:(id:number)=>void;onLevel:()=>void;onProfile:()=>void};
+function Head({title,onPress}:{title:string;onPress:()=>void}) {
+ return <Pressable accessibilityRole="button" accessibilityLabel={`Ver ${title.toLowerCase()}`} onPress={onPress} style={[u.between,{minHeight:44,marginBottom:-6}]}><Text style={u.sectionTitle}>{title}</Text><ChevronRight size={21} color={c.muted}/></Pressable>;
+}
+export default function HomeScreen(p:Props) {
+ const {user,course}=p,rank=user.gamification?.rank,seen=new Set<string>();
+ const shelf=[{key:'copia',label:guides.copia.short,image:guides.copia.art,go:()=>p.onGuide('copia')},{key:'senales',label:'Señales',image:art.senales,go:p.onSignals},{key:'fondeo',label:'Fondeo',image:guides.fondeo.art,go:()=>p.onGuide('fondeo')},{key:'algoritmos',label:'Algoritmos',image:guides.algoritmos.art,go:()=>p.onGuide('algoritmos')}];
+ // Automatic article announcements repeat what the blog shelf already shows.
+ const talk=p.posts.filter(x=>x.type!=='new_blog_post'&&!seen.has(x.text)&&seen.add(x.text)).slice(0,2);
+ return <View style={[u.stack,{gap:24}]}>
+  <Press accessibilityLabel="Ver mi perfil" onPress={p.onProfile} style={[u.row,{gap:15}]}><View style={s.ring}><Avatar url={user.avatar_url} name={user.name} size={62}/></View><View style={{flex:1,gap:1}}><Text accessibilityRole="header" numberOfLines={1} style={s.hello}>Hola, {user.name.split(' ')[0]}</Text><Text style={u.body}>{rank?.current.name?`Nivel ${rank.current.name}`:'Qué bueno verte por aquí'}</Text></View></Press>
+  {p.ruta&&<StepsCard ruta={p.ruta} onPress={p.onSteps}/>}
+  {course&&<View style={{gap:12}}><Head title="Mis cursos" onPress={p.onCourses}/><Glass><Pressable accessibilityRole="button" accessibilityLabel={`Abrir ${course.title}`} onPress={()=>p.onCourse(course.id)}><CourseArt url={course.image_url} ratio={1.95}/><LinearGradient colors={['rgba(5,20,58,0)','rgba(5,20,58,.95)']} style={s.fade}/></Pressable><View style={{padding:18,paddingTop:2,gap:15}}><Text style={u.cardTitle}>{course.title}</Text><ProgressBar course={course}/><Button compact onPress={()=>p.onResume(course.id)}>{course.progress.completed?'Continuar donde me quedé':'Empezar curso'}</Button></View></Glass></View>}
+  <View style={{gap:12}}><Head title="Inversiones" onPress={p.onInvest}/><ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.bleed} contentContainerStyle={s.shelf}>{shelf.map(x=><Press key={x.key} accessibilityLabel={x.label} onPress={x.go} style={s.tile}><Image source={x.image} resizeMode="cover" style={[StyleSheet.absoluteFill,{width:'100%',height:'100%'}]} accessible={false}/><LinearGradient colors={['rgba(0,9,28,0)','rgba(0,9,28,.88)']} locations={[.35,1]} style={StyleSheet.absoluteFill}/><Text style={[u.author,{padding:14}]}>{x.label}</Text></Press>)}</ScrollView></View>
+  {user.capabilities.community&&<View style={{gap:12}}><Head title="Comunidad" onPress={p.onCommunity}/>{talk.map(x=><ActivityCard key={x.id} item={x} onPress={()=>p.onPost(x.id)}/>)}{!talk.length&&!p.busy&&<Glass style={{padding:18,gap:14}}><Text style={u.body}>{p.communityError||'Cuéntale a la comunidad qué estás aprendiendo.'}</Text><Button compact secondary onPress={p.onCommunity}>Ir a la comunidad</Button></Glass>}</View>}
+  {!!p.articles.length&&<View style={{gap:12}}><Head title="Blog" onPress={p.onBlog}/><ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.bleed} contentContainerStyle={s.shelf}>{p.articles.slice(0,6).map(x=><BlogTile key={x.id} x={x} onPress={()=>p.onArticle(x)}/>)}</ScrollView></View>}
  </View>;
 }
-const s=StyleSheet.create({greeting:{fontFamily:font.heavy,fontSize:27,lineHeight:37,color:c.text,letterSpacing:-.8},panel:{padding:20,gap:12,borderRadius:16,borderWidth:1,borderColor:c.line,backgroundColor:c.surface},shortcut:{flex:1,minHeight:86,paddingHorizontal:3,paddingVertical:13,gap:10,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:c.line,borderRadius:13,backgroundColor:c.surface},shortcutLabel:{fontFamily:font.medium,fontSize:10,color:c.text}});
+const s=StyleSheet.create({ring:{padding:3,borderRadius:40,borderWidth:2,borderColor:'rgba(120,205,255,.7)',shadowColor:'#3aa0ff',shadowOpacity:.7,shadowRadius:16,shadowOffset:{width:0,height:0}},hello:{fontFamily:font.heavy,fontSize:28,lineHeight:35,letterSpacing:-.8,color:c.text},fade:{position:'absolute',left:0,right:0,bottom:0,height:'55%'},bleed:{marginHorizontal:-20},shelf:{gap:12,paddingHorizontal:20},tile:{width:158,height:122,borderRadius:20,overflow:'hidden',justifyContent:'flex-end',borderWidth:1,borderColor:'rgba(150,205,255,.22)',backgroundColor:c.raised}});

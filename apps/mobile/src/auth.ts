@@ -26,6 +26,12 @@ export async function restoreSession(): Promise<Session | null> {
     return session;
   } catch { await clearSession(); return null; }
 }
+/** The server renews the session with use; keep the date stored on this device in step with it. */
+export async function renewSession(expires?:number|null) {
+  if (Platform.OS === 'web' || !expires) return;
+  const raw = await SecureStore.getItemAsync(key); if (!raw) return;
+  try { await SecureStore.setItemAsync(key,JSON.stringify({...JSON.parse(raw) as Session,expires_at:expires}),{keychainAccessible:SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY}); } catch { /* the stored session keeps working until its own date */ }
+}
 export async function clearSession() { if (Platform.OS !== 'web') await SecureStore.deleteItemAsync(key); }
 export async function signIn(): Promise<Session | null> {
   const b = bootstrap();

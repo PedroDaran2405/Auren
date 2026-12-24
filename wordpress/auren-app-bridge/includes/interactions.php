@@ -10,7 +10,9 @@ function auren_app_buddyboss_request($method,$route,$params=array()) {
     $displayed=$bp->displayed_user??null;
     if($bp && $previous){$bp->loggedin_user=clone $previous;$bp->loggedin_user->id=get_current_user_id();}
     if($bp && $displayed){$bp->displayed_user=clone $displayed;}
-    try{$response=rest_do_request($request);}finally{if($bp && $previous){$bp->loggedin_user=$previous;}if($bp && $displayed){$bp->displayed_user=$displayed;}}
+    // BuddyBoss calls get_the_guid with one argument; WooCommerce's callback requires two and would stop the request.
+    global $wp_filter;$guid=$wp_filter['get_the_guid']??null;unset($wp_filter['get_the_guid']);
+    try{$response=rest_do_request($request);}finally{if($guid){$wp_filter['get_the_guid']=$guid;}if($bp && $previous){$bp->loggedin_user=$previous;}if($bp && $displayed){$bp->displayed_user=$displayed;}}
     if($response->is_error()){
         $status=$response->get_status();
         return auren_app_error('community_unavailable','No se pudo completar la operación. Revisa tus permisos y vuelve a intentarlo.',$status>=400&&$status<500?$status:503);

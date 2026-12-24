@@ -13,6 +13,13 @@ add_action('rest_api_init',function() {
     $route('/registration','GET','auren_app_registration_config',true);
     $route('/registration','POST','auren_app_register',true);
     $route('/startup','GET','auren_app_startup');
+    $route('/ruta','GET',function(){auren_app_ruta_reward();return auren_app_ruta();});
+    $route('/ruta','POST','auren_app_save_ruta');
+    $route('/strategy','POST','auren_app_strategy');
+    $route('/profile/photo','POST','auren_app_save_photo');
+    $route('/blog','GET',fn($r)=>auren_app_blog(max(1,min(1000,(int)($r->get_param('page')?:1))),sanitize_title((string)$r->get_param('filter'))));
+    $route('/blog/(?P<id>[1-9][0-9]*)','GET',fn($r)=>auren_app_article((int)$r['id']));
+    $route('/signals','GET',fn($r)=>auren_app_signals(max(1,min(1000,(int)($r->get_param('page')?:1)))));
     $route('/spaces','GET',function($r){$q=auren_app_space_query($r);return is_wp_error($q)?$q:auren_app_spaces();});
     $route('/groups','GET',function($r){$q=auren_app_space_query($r,array('mine','all'));return is_wp_error($q)?$q:auren_app_groups($q[0],$q[2],$q[1]);});
     $route('/groups/(?P<id>[1-9][0-9]*)','GET',function($r){$q=auren_app_space_query($r);return is_wp_error($q)?$q:auren_app_group_detail((int)$r['id']);});
@@ -29,7 +36,7 @@ add_action('rest_api_init',function() {
         $u = wp_get_current_user();
         $community=auren_app_has_buddyboss_route('/buddyboss/v1/activity');
         $notifications=auren_app_has_buddyboss_route('/buddyboss/v1/notifications');
-        return array('id'=>$u->ID,'name'=>$u->display_name,'avatar_url'=>get_avatar_url($u->ID),'site_url'=>home_url('/'),
+        return array('id'=>$u->ID,'name'=>$u->display_name,'avatar_url'=>set_url_scheme(get_avatar_url($u->ID,array('size'=>300)),'https'),'site_url'=>home_url('/'),
             'profile_url'=>function_exists('bp_core_get_user_domain')?auren_app_safe_url(bp_core_get_user_domain($u->ID),true):null,
             'community_url'=>function_exists('bp_get_activity_directory_permalink')?auren_app_safe_url(bp_get_activity_directory_permalink(),true):null,
             'joined'=>substr($u->user_registered,0,10),'unread_notifications'=>$notifications?auren_app_unread_count():0,

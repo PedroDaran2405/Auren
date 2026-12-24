@@ -1,5 +1,19 @@
 # Estado y continuidad
 
+## App 0.8.0 · 24 de diciembre de 2026
+
+Diseño nuevo alineado al sitio (azul profundo, cristal, barra inferior flotante). Pestañas: Inicio, Cursos, Comunidad, Inversiones y Perfil; los avisos viven en la campana.
+
+- **Primeros pasos** con el mismo avance y Credits que el sitio (`/ruta`). **Inversiones**: seis guías, simuladores y formulario de estrategias (`/strategy`, llega a soporte@aurenfx.com, tres al día). **Blog** nativo (`/blog`). **Señales** (`/signals`): canal cerrado con lista de espera; se publican en el menú Señales de WordPress.
+- Los videos se leen de la página equivalente en Elementor: se cargan una sola vez para sitio y app.
+- Foto de perfil desde el teléfono (`/profile/photo`). Cursos de la membresía visibles con candado para cuentas gratis, sin enlace de compra mientras no haya Stripe.
+- Sesión de 30 días que se renueva con el uso. La página de permiso ahora autoriza el regreso `auren:` en su CSP.
+- Grupos y foros: corregido el choque de `get_the_guid` entre WooCommerce y BuddyBoss.
+- Avisos de GamiPress y BuddyBoss traducidos al mostrarse.
+- `wp auren-app leer` y `wp auren-app guardar` prueban rutas desde la consola; el segundo solo acepta cuentas de muestra.
+
+Vista previa en el iPhone: flujo `.eas/workflows/expo-go-preview.yml`. Expo Go no recibe notificaciones push.
+
 Versión **0.7.0**, en **https://www.aurenfx.com/?auren_app=1**. La entrega añade el diseño inspirado en los conceptos, marca original y gamificación nativa compartida con el encabezado web. Ver [GAMIFICATION](GAMIFICATION.md) para edición de niveles, auditoría y límites de contenido.
 
 ## Datos de comunidad de muestra · 26 de octubre de 2026

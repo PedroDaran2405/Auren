@@ -16,6 +16,8 @@ function auren_app_startup($request=null) {
     $identity=$read('/me');
     if(!$identity){return auren_app_error('startup_unavailable','No pudimos preparar tu academia.',503);}
     $data=array('identity'=>$identity,'catalog'=>$read('/courses',array('page'=>1)),
+        'ruta'=>auren_app_has_rutas()?$read('/ruta'):null,
+        'session_expires'=>auren_app_renew_session(),
         'profile'=>!empty($identity['capabilities']['profile'])?$read('/profile'):null,
         'notifications'=>!empty($identity['capabilities']['notifications'])?$read('/notifications',array('page'=>1,'filter'=>'unread')):null,
         'community'=>!empty($identity['capabilities']['community'])?$read('/community',array('page'=>1,'filter'=>'all','search'=>'')):null);

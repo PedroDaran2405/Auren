@@ -27,7 +27,19 @@ export type Spaces={groups:Page<Group>|null;forums:Page<Forum>|null};
 export type SpaceSaved={saved:true;id?:number;pending:boolean};
 export type RegistrationField={id:string;label:string;type:string;required:boolean;options:{value:string;label:string}[]};
 export type RegistrationConfig={enabled:boolean;native_form_only:boolean;url:string;fields:RegistrationField[];challenge:string|null;privacy_url:string;terms_url:string|false};
-export type Startup = {identity:Identity;catalog:Page<Course>|null;profile:Profile|null;notifications:(Page<Notification>&{unread_count:number})|null;community:Page<Activity>|null};
+export type StepId='curso'|'camino'|'cuenta'|'equipo'|'comunidad';
+export type PathId='propio'|'copy'|'fondeo';
+export type LockedCourse={id:number;title:string;summary:string;image_url:string|null;lessons:number};
+export type Partner={name:string;url:string|null};
+export type Ruta={steps:{id:StepId;done:boolean;credits:number}[];path:PathId|null;course_id:number;classes:{done:number;total:number};photo:boolean;post:boolean;partners:Record<'broker'|'fondeo'|'copy',Partner>;member:boolean;locked:LockedCourse[];signals:{open:boolean;waiting:boolean};videos?:Record<string,string>};
+export type BlogCard={id:number;title:string;summary:string;image_url:string|null;category:{slug:string;name:string}|null;minutes:number;date:string;url:string};
+export type Run={t:string;b?:boolean;u?:string};
+export type Block={type:'p';runs:Run[]}|{type:'h2';runs:Run[]}|{type:'h3';runs:Run[]}|{type:'note';runs:Run[]}|{type:'ul';items:Run[][]}|{type:'ol';items:Run[][]}|{type:'img';url:string;alt:string;ratio:number}|{type:'table';rows:string[][];head:boolean}|{type:'box';blocks:Block[]};
+export type Article=BlogCard&{blocks:Block[]};
+export type Blog=Page<BlogCard>&{categories:{slug:string;name:string}[]};
+export type Signal={id:number;symbol:string;side:'compra'|'venta';entry:string;stop:string;target:string;status:'abierta'|'objetivo'|'perdida'|'cerrada'|'cancelada';status_label:string;reason:string;date:string};
+export type Signals=Page<Signal>&{open:boolean;member:boolean};
+export type Startup = {ruta?:Ruta|null;session_expires?:number|null;identity:Identity;catalog:Page<Course>|null;profile:Profile|null;notifications:(Page<Notification>&{unread_count:number})|null;community:Page<Activity>|null};
 export type Session = { access_token: string; expires_at: number; token_type: 'Bearer' };
 export type Bootstrap = { api_url: string; site_url: string; nonce: string | null; login_url: string; register_url: string; lost_password_url: string; environment: string; registration?:RegistrationConfig|null; release?: { version:string; build_id:string }; release_url?:string };
 export class ApiError extends Error {
@@ -60,7 +72,7 @@ export class AurenApi {
   request<T>(path:string,method='GET',body?:unknown,fresh=false):Promise<T>{
     if(this.disposed)return Promise.reject(new ApiError('session_closed','La sesión está cerrada.',401));
     if(method!=='GET'){this.invalidateReads();return this.send<T>(path,method,body);}
-    const cacheable=/^\/(profile|community|notifications|members|blocked|reports)(\?|\/|$)/.test(path)||/^\/(spaces|groups|forums)(\?|$)/.test(path);
+    const cacheable=/^\/(profile|community|notifications|members|blocked|reports|blog|signals)(\?|\/|$)/.test(path)||/^\/(spaces|groups|forums)(\?|$)/.test(path);
     const entry=this.reads.get(path);
     if(cacheable&&!fresh&&entry&&Date.now()-entry.at<30000)return Promise.resolve(entry.data as T);
     const running=this.pending.get(path);
@@ -145,6 +157,14 @@ export class AurenApi {
   replyTopic(id:number,content:string,request_key:string){return this.request<SpaceSaved>(`/topics/${positiveId(id)}/replies`,'POST',{content,request_key});}
   registrationConfig(){return this.request<RegistrationConfig>('/registration');}
   registerAccount(data:{fields:Record<string,string|string[]>;challenge:string;website:string}){return this.request<{submitted:true;message:string}>('/registration','POST',data);}
+  ruta(){return this.request<Ruta>('/ruta');}
+  saveStep(step:'camino'|'cuenta'|'equipo'|'aviso',value:string){return this.request<Ruta>('/ruta','POST',{step,value});}
+  blog(page=1,filter='',fresh=false){return this.request<Blog>(`/blog?page=${positiveId(page)}${filter?`&filter=${encodeURIComponent(filter)}`:''}`,'GET',undefined,fresh);}
+  article(id:number){return this.request<Article>(`/blog/${positiveId(id)}`);}
+  signals(page=1,fresh=false){return this.request<Signals>(`/signals?page=${positiveId(page)}`,'GET',undefined,fresh);}
+  sendStrategy(data:{platform:string;rules:string;text:string}){return this.request<{sent:true}>('/strategy','POST',data);}
+  /** Pictures travel as base64 JSON, so the same code works in Expo Go, installed builds and web. */
+  saveAvatar(image:string){return this.request<{avatar_url:string}>('/profile/photo','POST',{image});}
   me() { return this.request<Identity>('/me'); }
   gamification() { return this.request<Gamification>('/gamification'); }
   courses(page=1) { return this.request<{items:Course[];next_page:number|null}>(`/courses?page=${page}`); }
@@ -193,6 +213,7 @@ function publicMessage(code:string,status:number) {
   if (code === 'write_in_progress') return 'Hay un cambio guardándose. Espera un momento.';
   if (code === 'duplicate_request') return 'Esta solicitud ya se utilizó. Actualiza para comprobar lo guardado.';
   if (code === 'action_forbidden') return 'Tu cuenta no tiene permiso para realizar esta acción.';
+  if (code === 'invalid_image') return 'Usa una foto JPG, PNG o WebP de hasta 6 MB.';
   if (status === 429) return 'Espera un momento antes de volver a intentar.';
   return 'No pudimos completar la solicitud. Intenta de nuevo en un momento.';
 }

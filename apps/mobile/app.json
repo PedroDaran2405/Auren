@@ -3,7 +3,7 @@
     "name": "Auren",
     "slug": "auren-fx",
     "owner": "auren-fx",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "icon": "./assets/icon.png",
     "scheme": "auren",
     "orientation": "portrait",
@@ -46,6 +46,23 @@
         {
           "supportsBackgroundPlayback": false,
           "supportsPictureInPicture": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Auren usa la foto que elijas para tu perfil.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-image",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/auren-bull-original.png",
+          "imageWidth": 180,
+          "backgroundColor": "#00091c"
         }
       ]
     ]

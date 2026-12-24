@@ -63,3 +63,23 @@ function auren_app_member($id) {
     }}
     return $result;
 }
+
+/** Profile photo from the app: decoded, re-encoded without metadata and handed to BuddyBoss, which crops and stores it. */
+function auren_app_save_photo(WP_REST_Request $r) {
+    $uid=get_current_user_id();$raw=$r->get_param('image');
+    if(!function_exists('bp_avatar_handle_capture') || !function_exists('imagecreatefromstring') || bp_disable_avatar_uploads()){return auren_app_error('photo_unavailable','No se puede cambiar la foto por ahora.',503);}
+    if(!bp_attachments_current_user_can('edit_avatar',array('item_id'=>$uid,'object'=>'user'))){return auren_app_error('action_forbidden','Tu cuenta no puede cambiar la foto.',403);}
+    $bytes=is_string($raw) && strlen($raw)<=8*MB_IN_BYTES+3?base64_decode($raw,true):false;
+    $info=$bytes?@getimagesizefromstring($bytes):false;
+    if(!$info || !in_array($info[2],array(IMAGETYPE_JPEG,IMAGETYPE_PNG,IMAGETYPE_WEBP),true) || $info[0]*$info[1]>24000000 || min($info[0],$info[1])<60){return auren_app_error('invalid_image','Usa una foto JPG, PNG o WebP de hasta 6 MB.',400);}
+    return auren_app_write(function()use($bytes,$uid){
+        $image=@imagecreatefromstring($bytes);if(!$image){return auren_app_error('invalid_image','No pudimos leer la foto.',400);}
+        $w=imagesx($image);$h=imagesy($image);$side=min($w,$h);$size=max(300,(int)bp_core_avatar_full_width());
+        $square=imagecreatetruecolor($size,$size);imagefill($square,0,0,imagecolorallocate($square,255,255,255));
+        imagecopyresampled($square,$image,0,0,intdiv($w-$side,2),intdiv($h-$side,2),$size,$size,$side,$side);
+        ob_start();imagepng($square);$png=ob_get_clean();
+        if(!bp_avatar_handle_capture($png,$uid)){return auren_app_error('photo_failed','No pudimos guardar la foto. Intenta con otra.',500);}
+        do_action('xprofile_avatar_uploaded',$uid,'camera',array('item_id'=>$uid,'object'=>'user','type'=>'camera'));
+        return array('avatar_url'=>add_query_arg('v',time(),set_url_scheme(get_avatar_url($uid,array('size'=>300)),'https')));
+    });
+}

@@ -85,7 +85,7 @@ function auren_app_notifications($page,$read=false) {
     $items=array();
     foreach((array)$response->get_data() as $item){
         if((int)($item['user_id']??0)!==get_current_user_id()){continue;}
-        $items[]=array('id'=>absint($item['id']??0),'text'=>auren_app_plain_content($item['description']??''),'date'=>(string)($item['date']??''),
+        $items[]=array('id'=>absint($item['id']??0),'text'=>auren_app_aviso_es(auren_app_plain_content($item['description']??'')),'date'=>(string)($item['date']??''),
             'url'=>auren_app_safe_url($item['link_url']??'',true),'avatar_url'=>auren_app_safe_url($item['avatar_urls']['thumb']??''),'unread'=>(bool)($item['is_new']??false),
             'target'=>auren_app_notification_target($item));
     }
@@ -103,4 +103,26 @@ function auren_app_notification_target($item) {
 
 function auren_app_unread_count() {
     return function_exists('bp_notifications_get_unread_notification_count')?max(0,(int)bp_notifications_get_unread_notification_count(get_current_user_id())):0;
+}
+
+/** GamiPress and BuddyBoss send some alerts in English. Known sentences are shown in Spanish; anything else is left as is. */
+function auren_app_aviso_es($text) {
+    static $map=array(
+        '/^You have reached the Nivel (.+)$/u'=>'Llegaste al nivel $1',
+        '/^You have unlocked the Logros (.+)$/u'=>'Desbloqueaste el logro $1',
+        '/^You have completed the step "(.+)" of the Logros (.+)$/u'=>'Completaste “$1” del logro $2',
+        '/^You have (\d+) new repl(?:y|ies) to (.+) from (.+)$/u'=>'$3 respondió en “$2”',
+        '/^You have (\d+) new repl(?:y|ies) to (.+)$/u'=>'Hay $1 respuestas nuevas en “$2”',
+        '/^(\S+) posted an update in ([^:]+): (.+)$/us'=>'$1 publicó en $2: $3',
+        '/^(\S+) posted an update: (.+)$/us'=>'$1 publicó: $2',
+        '/^(\S+) replied to your (?:post|comment)(?:: (.+))?$/us'=>'$1 te respondió: $2',
+        '/^(\S+) mentioned you in (?:a|an) (?:post|comment|update|discussion|reply)(?:: (.+))?$/us'=>'$1 te mencionó: $2',
+        '/^(\S+) (?:liked|reacted to) your (?:post|comment)(?:: (.+))?$/us'=>'$1 reaccionó a lo que escribiste: $2',
+        '/^(\S+) (?:has )?sent you a(?: connection| friend(?:ship)?) request$/u'=>'$1 quiere conectar contigo',
+        '/^(\S+) (?:has )?accepted your (?:connection|friend(?:ship)?) request$/u'=>'$1 aceptó tu solicitud',
+        '/^(\S+) (?:started following|is now following) you$/u'=>'$1 empezó a seguirte',
+    );
+    $text=trim((string)$text);
+    foreach($map as $en=>$es){if(preg_match($en,$text)){return rtrim(preg_replace($en,$es,$text),': ');}}
+    return $text;
 }
