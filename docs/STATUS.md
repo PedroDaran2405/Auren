@@ -12,7 +12,7 @@ Diseño nuevo alineado al sitio (azul profundo, cristal, barra inferior flotante
 - Avisos de GamiPress y BuddyBoss traducidos al mostrarse.
 - `wp auren-app leer` y `wp auren-app guardar` prueban rutas desde la consola; el segundo solo acepta cuentas de muestra.
 
-- **503 intermitente (24 dic):** los procesos nuevos de PHP-FPM se caían con SIGSEGV en el servicio compartido por todos los dominios (`plesk-php83-fpm`); el teléfono recibía 503 antes de llegar a WordPress. aurenfx.com pasó a `plesk-php83-fpm-dedicated` (misma versión, 8.3.38): 18 de 18 peticiones en frío correctas, frente a 6 de 9 caídas antes. La causa exacta dentro de PHP no se identificó. La app repite lecturas e inicio de acceso ante un 502/503/504 del servidor; nunca repite escrituras.
+- **503 intermitente (24 dic):** los procesos PHP se caían por ratos con SIGSEGV y el teléfono recibía 503 antes de llegar a WordPress. Dos cambios en Plesk, solo para aurenfx.com: servicio propio `plesk-php83-fpm-dedicated` (misma versión, 8.3.38; antes `plesk-php83-fpm`) y caché de PHP ampliada en directivas adicionales (`opcache.memory_consumption` 128→512, `interned_strings_buffer` 8→64, `max_accelerated_files` 10000→50000; hay 28,851 archivos PHP en plugins). Con solo el primero hubo aún 4 caídas. El desbordamiento de la caché es la causa más probable, no confirmada con un volcado. Si vuelve: buscar `SIGSEGV` en los registros del dominio. La app repite lecturas e inicio de acceso ante 502/503/504 del servidor; nunca repite escrituras.
 
 Vista previa en el iPhone: flujo `.eas/workflows/expo-go-preview.yml`. Expo Go no recibe notificaciones push.
 
