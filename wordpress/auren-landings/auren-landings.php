@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Auren Landings
  * Description: Páginas de campaña sin encabezado ni pie, con galería, reseñas y botón fijo. El contenido se edita en Elementor.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  */
 defined('ABSPATH') || exit;
-define('AUREN_LANDINGS_VERSION','1.1.1');
+define('AUREN_LANDINGS_VERSION','1.1.2');
 
 /** Only pages flagged with the _auren_campana field are affected. */
 function auren_landings_is() {

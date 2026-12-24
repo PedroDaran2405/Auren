@@ -104,3 +104,5 @@ font-family:Roboto,system-ui,sans-serif;color:var(--texto)}
 @media(max-width:1024px){.sk-cols.e-con{padding-block:18px 24px;max-width:720px}.sk-hoja.e-con{width:100%;min-width:0}.sk .sk-ancho:not(.sk-cols){max-width:720px}}
 @media(max-width:767px){.sk .sk-ancho{padding-inline:12px}.sk-legal{padding-bottom:70px}}
 @media(prefers-reduced-motion:reduce){.sk *,.sk-dialogo{transition:none!important;animation:none!important}}
+/* El aviso de la app es para teléfono y tableta. En computadora solo se ve dentro del editor. */
+@media(min-width:1025px),(hover:hover) and (pointer:fine){body:not(.elementor-editor-active) .sk .sk-app.e-con,body:not(.elementor-editor-active) .sk-app.e-con{display:none!important}}
