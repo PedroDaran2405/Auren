@@ -1,0 +1,259 @@
+/* Auren · Primeros Pasos e Inversiones. Mismo cristal que el encabezado y el blog. */
+.au-ruta{--c:#35c3ff;--c2:#1668ff;--t:#f2f7ff;--s:#a9bfe0;--b:rgba(140,195,255,.17);--e:cubic-bezier(.2,.8,.2,1);
+  --v:linear-gradient(165deg,rgba(150,200,255,.12),rgba(70,130,230,.045));--luz:inset 0 1px 0 rgba(255,255,255,.12);
+  background:radial-gradient(1000px 620px at 50% 40px,rgba(30,112,255,.26),transparent 70%),#000a24!important}
+.au-ruta #page,.au-ruta #content{background:none}
+.au-ruta,.au-ruta #page{overflow-x:clip!important;overflow-y:visible!important}
+.au,.au *,.au *::before,.au *::after{box-sizing:border-box}
+.au{color:var(--t);font-size:17px;line-height:1.6;scroll-margin-top:110px;--padding-left:0;--padding-right:0}
+.au .au-ancho{width:100%;max-width:1128px;margin:0 auto;padding:0 24px;--width:100%}
+.au .elementor-widget{margin:0}
+.au .e-con{--width:auto}
+.au :is(h1,h2,h3).elementor-heading-title,.au :is(h3){color:var(--t);font-weight:650;letter-spacing:-.025em;text-wrap:balance;margin:0}
+.au h2.elementor-heading-title{font-size:clamp(27px,3.1vw,40px);line-height:1.12}
+.au h3.elementor-heading-title{font-size:20px;line-height:1.3;letter-spacing:-.015em}
+.au .elementor-widget-text-editor,.au p{color:var(--s);line-height:1.6}
+.au p{margin:0;text-wrap:pretty}
+.au b{color:var(--t);font-weight:600}
+.au-i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.au :is(a,button,input,summary,select,textarea,[role=tab],.elementor-tab-title):focus-visible{outline:2px solid var(--c)!important;outline-offset:3px}
+.au :is(.elementor-heading-title,.elementor-widget-text-editor,.elementor-button,.elementor-tab-title,.elementor-accordion-title,.elementor-tab-content,.elementor-field,.elementor-field-group>label,button,input,select,textarea){font-family:inherit}
+.au [hidden]{display:none!important}
+
+/* Portada con el video */
+.au-hero>.au-ancho,.au-hero .au-ancho{align-items:center;text-align:center}
+.au .au-h1 .elementor-heading-title{font-size:clamp(34px,5vw,62px);line-height:1.04;max-width:17ch;margin:0 auto}
+.au .au-sub{font-size:clamp(17px,1.5vw,20px);max-width:60ch;margin:18px auto 0}
+.au .au-vsl{position:relative;width:100%;max-width:960px;margin-top:38px;aspect-ratio:16/9;justify-content:center;align-items:center;border-radius:26px;overflow:hidden;background-color:#04123a;box-shadow:0 0 0 1px rgba(150,205,255,.24),0 0 0 9px rgba(120,180,255,.07),0 0 0 10px rgba(150,205,255,.13),0 46px 110px -34px rgba(20,110,255,.62)}
+/* El Video de Elementor llena el recuadro. Mientras no tenga enlace, Elementor no lo muestra y se ve el aviso. */
+.au .au-vsl__v{position:absolute;inset:0;z-index:2;width:100%;max-width:none}
+.au .au-vsl__v :is(.elementor-widget-container,.elementor-wrapper){height:100%}
+.au .au-vsl__v .elementor-custom-embed-play{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;opacity:1;background:linear-gradient(160deg,rgba(120,200,255,.55),rgba(22,104,255,.62));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(190,225,255,.32),0 18px 46px -8px rgba(20,120,255,.85);backdrop-filter:blur(14px)}
+.au .au-vsl__v .elementor-custom-embed-play :is(svg,i){display:none}
+.au .au-vsl__v .elementor-custom-embed-play::before{content:"";width:38px;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z'/%3E%3C/svg%3E") 60% center/contain no-repeat}
+.au .au-vsl:has(.au-vsl__v iframe,.au-vsl__v video,.au-vsl__v .elementor-custom-embed-image-overlay) .au-vsl__e{display:none}
+.au .au-vsl__e{position:absolute;inset:auto 0 0;padding:90px 24px 26px;background:linear-gradient(to top,rgba(0,8,30,.9),transparent)}
+.au .au-vsl__e p{max-width:44ch;margin:0 auto;color:#e2edff;font-size:16.5px;line-height:1.45}
+.au .au-vsl::before{content:"";display:block;position:absolute;left:50%;top:50%;z-index:1;width:92px;height:92px;margin:-52px 0 0 -46px;border:0;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z'/%3E%3C/svg%3E") 52% center/38px no-repeat,linear-gradient(160deg,rgba(120,200,255,.5),rgba(22,104,255,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(190,225,255,.3),0 18px 46px -8px rgba(20,120,255,.8);opacity:.75}
+
+/* Botones */
+.au .au-acciones{flex-wrap:wrap;gap:12px;margin-top:32px;justify-content:center;width:auto}
+.au .elementor-button,.au .au-boton{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 24px;border:0;border-radius:15px;font-size:16px;font-weight:600;line-height:1.25;text-align:center;text-wrap:balance;text-decoration:none;color:#fff;background:linear-gradient(170deg,#3f9dff,#1463ff);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 14px 30px -14px rgba(20,110,255,.9);cursor:pointer;transition:transform .3s var(--e),filter .25s,background .25s}
+.au :is(.elementor-button,.au-boton):hover{color:#fff;filter:brightness(1.1);transform:translateY(-1px)}
+.au :is(.elementor-button,.au-boton):active{transform:none}
+.au .au-b2 .elementor-button,.au .au-boton:not(.au-boton--fuerte){background:rgba(150,205,255,.13);box-shadow:var(--luz),inset 0 0 0 1px var(--b)}
+.au .au-boton{min-height:46px;padding:11px 19px;font-size:15.5px;border-radius:14px}
+.au .au-boton .au-i{width:17px;height:17px}
+.au .elementor-button.au-pronto{background:rgba(150,205,255,.1);box-shadow:inset 0 0 0 1px var(--b);color:#c3d5f1;cursor:default;transform:none;filter:none}
+.au .au-boton[disabled]{cursor:default;transform:none;filter:none;background:rgba(53,195,255,.16);box-shadow:inset 0 0 0 1px rgba(53,195,255,.4)}
+
+/* Secciones */
+.au-sec{padding:60px 0}
+.au-sec--fin{padding-top:0}
+.au .au-cab{max-width:680px;margin-bottom:34px;gap:12px}
+.au .au-guia{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 76px;align-items:start}
+.au .au-guia__i{position:sticky;top:124px;gap:14px}
+.au .au-guia__l{counter-reset:p}
+.au .au-guia__p{counter-increment:p;position:relative;padding:0 0 34px 66px;gap:6px}
+.au .au-guia__p::before{content:counter(p);position:absolute;left:0;top:-5px;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;font-size:16px;font-weight:650;color:#dff1ff;background:var(--v);box-shadow:var(--luz),inset 0 0 0 1px var(--b)}
+.au .au-guia__p:not(:last-child)::after{content:"";position:absolute;left:19.5px;top:43px;bottom:13px;width:1px;background:rgba(140,195,255,.22)}
+.au .au-guia__p:last-child{padding-bottom:0}
+.au .au-guia__p .elementor-widget-button{margin-top:12px}
+.au .au-nota,.au p.au-nota{font-size:14.5px;line-height:1.55;color:#93abd0}
+.au .au-nota p{color:inherit}
+.au .au-lista{margin:0 0 26px;padding:0;list-style:none;counter-reset:l;display:grid;gap:15px;color:var(--s)}
+.au .au-lista li{counter-increment:l;position:relative;padding-left:40px;line-height:1.55}
+.au .au-lista li::before{content:counter(l);position:absolute;left:0;top:0;width:26px;height:26px;display:grid;place-items:center;border-radius:9px;font-size:13px;font-weight:650;color:#cfe8ff;background:rgba(150,205,255,.14)}
+
+/* Recorrido del dinero y fases */
+.au .au-via{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.au .au-via__p{position:relative;padding:34px 34px 0 0;gap:6px}
+.au .au-via__p::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:#000a24;box-shadow:inset 0 0 0 3.5px var(--c),0 0 18px rgba(53,195,255,.6);z-index:1}
+.au .au-via__p:not(:last-child)::after{content:"";position:absolute;left:21px;right:6px;top:6.5px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--c),rgba(53,195,255,.18))}
+.au .au-fases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+.au .au-fase{justify-content:flex-start;padding:22px 22px 26px;gap:6px;border-radius:20px;background:var(--v);box-shadow:var(--luz),inset 0 0 0 1px var(--b)}
+.au .au-fase p{font-size:15.5px}
+.au .au-fase:nth-child(1){min-height:200px}.au .au-fase:nth-child(2){min-height:232px}.au .au-fase:nth-child(3){min-height:264px}
+.au .au-fase:nth-child(4){min-height:296px;background:linear-gradient(170deg,rgba(63,157,255,.55),rgba(20,99,255,.26))}
+.au .au-fase:nth-child(4) p{color:#dbe9ff}
+
+/* Preguntas */
+.au .au-faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 76px;align-items:start}
+.au .elementor-accordion{border:0}
+.au .elementor-accordion .elementor-accordion-item{border:0;border-bottom:1px solid var(--b)}
+.au .elementor-accordion .elementor-tab-title{position:relative;padding:19px 40px 19px 0;color:var(--t);font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em;border:0}
+.au .elementor-accordion .elementor-accordion-title{color:inherit}
+.au .elementor-accordion .elementor-accordion-icon{position:absolute;right:2px;top:20px;float:none;color:var(--c);width:18px}
+.au .elementor-accordion .elementor-accordion-icon svg{width:15px;height:15px;fill:currentColor}
+.au .elementor-accordion .elementor-tab-content{padding:0 40px 21px 0;border:0;color:var(--s)}
+
+/* Cierre */
+.au .au-cierre{align-items:center;text-align:center;gap:10px;padding:54px 28px;border-radius:28px;background:radial-gradient(620px 260px at 50% 0,rgba(53,150,255,.36),transparent 72%),var(--v);box-shadow:var(--luz),inset 0 0 0 1px var(--b)}
+.au .au-cierre .au-acciones{margin-top:18px}
+.au .au-riesgo{max-width:84ch;margin:28px auto 0;text-align:center;font-size:13.5px}
+.au .au-riesgo p{color:#8fa6ca;line-height:1.55}
+
+/* Cristal compartido */
+.au-tabs,.au-sim,.au-revision,.au .au-caja,.au-senal,.au-pasos{border-radius:26px;background:var(--v);box-shadow:var(--luz),inset 0 0 0 1px var(--b)}
+.au-tabs{padding:12px}
+.au-tabs__lista{display:flex;gap:4px;padding:5px;border-radius:17px;background:rgba(0,10,36,.5);overflow-x:auto;scrollbar-width:none}
+.au .au-tabs__lista button{flex:1 0 auto;min-height:44px;padding:9px 15px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--s);font-size:15.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .25s,color .25s}
+.au .au-tabs__lista button:hover{color:#fff}
+.au .au-tabs__lista button[aria-selected=true]{color:#fff;background:linear-gradient(170deg,rgba(120,195,255,.4),rgba(40,120,255,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.au-tabs [role=tabpanel]{padding:28px 22px 22px;animation:au-ve .45s var(--e)}
+@keyframes au-ve{from{opacity:0;transform:translateY(6px)}}
+
+/* Reglas */
+.au-regla{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.15fr);gap:28px;align-items:center}
+.au small{display:block;font-size:14px;color:#93abd0;margin-bottom:8px}
+.au .au-regla p{font-size:clamp(20px,2.2vw,27px);line-height:1.3;color:var(--t);letter-spacing:-.02em}
+.au-regla>i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--c);background:rgba(53,195,255,.13)}
+.au .au-regla ul{margin:0;padding:20px 22px;list-style:none;display:grid;gap:12px;border-radius:17px;background:rgba(0,10,36,.55);box-shadow:inset 0 0 0 1px var(--b);font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:14.5px;line-height:1.5;color:#cfe4ff}
+.au-regla li{padding-left:16px;border-left:2px solid var(--c)}
+.au-tabs+.au-nota{margin-top:16px}
+
+/* Simuladores */
+.au-sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+.au-sim__ctrl{padding:34px;display:grid;gap:26px;align-content:center}
+.au-sim__ver{padding:34px;display:flex;flex-direction:column;justify-content:center;gap:26px;background:rgba(0,10,36,.42)}
+.au-rango{display:block;margin:0}
+.au-rango span{display:flex;justify-content:space-between;gap:14px;margin-bottom:10px;font-size:15.5px;color:var(--s)}
+.au-rango output{color:var(--t);font-weight:650;font-variant-numeric:tabular-nums;padding:0}
+.au .au-rango input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer}
+.au-rango input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p,50%),rgba(150,205,255,.2) var(--p,50%))}
+.au-rango input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p,50%),rgba(150,205,255,.2) var(--p,50%))}
+.au-rango input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(53,195,255,.26),0 5px 14px rgba(0,20,70,.5)}
+.au-rango input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(53,195,255,.26)}
+.au-cuentas{display:grid;grid-template-columns:1fr 46px 1fr;gap:18px;align-items:center}
+.au-cuentas>i{height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 7px,transparent 7px 13px)}
+.au :is(.au-cuentas,.au-topes) b{display:block;font-size:clamp(25px,3vw,38px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--t)}
+.au-cuentas span{display:block;margin-top:6px;font-weight:600;color:var(--s);font-variant-numeric:tabular-nums}
+.au-cuentas .es-baja{color:#ff9d9d}.au-cuentas .es-sube{color:#6fe3b0}
+.au .au-sim__frase{padding-top:22px;border-top:1px solid var(--b);color:#d5e4fb;min-height:76px}
+.au-topes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.au .au-topes p{margin-top:5px;font-size:15.5px}
+.au-fichas{display:flex;gap:4px;margin-top:15px}
+.au-fichas i{flex:0 1 12px;min-width:1px;height:22px;border-radius:4px;background:linear-gradient(180deg,#7ddcff,#1f7bff)}
+
+/* Revisión antes de depositar */
+.au .au-revision{margin:14px 0 0;padding:26px;border:0;min-width:0}
+.au-revision legend{float:left;width:100%;padding:0;margin:0 0 12px;border:0;font-size:18px;font-weight:650;color:var(--t)}
+.au-revision label{clear:both;display:flex;gap:13px;padding:10px 0;margin:0;font-size:16px;line-height:1.45;color:var(--s);cursor:pointer}
+.au .au-revision input{-webkit-appearance:none;appearance:none;flex:none;width:23px;height:23px;margin:0;border:0!important;border-radius:8px;background:rgba(0,10,36,.6);box-shadow:inset 0 0 0 1.5px rgba(150,205,255,.45);cursor:pointer;transition:background .2s}
+.au .au-revision input::before,.au .au-revision input::after{display:none!important}
+.au .au-revision input:checked{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.700 4.700L19 7.500'/%3E%3C/svg%3E") center/16px no-repeat,#1f7bff;box-shadow:none}
+.au-revision input:checked+span{color:var(--t)}
+.au .au-revision p{margin-top:12px;font-size:14.5px}
+.au .au-revision.es-listo p{color:#6fe3b0}
+.au .au-listo ul,.au ul.au-listo,.au ul.au-puntos{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.au ul.au-listo{grid-template-columns:1fr 1fr;gap:0 56px}
+.au ul.au-listo li{padding:19px 0 19px 38px;border-top:1px solid var(--b);position:relative;color:#cbdcf6}
+.au ul.au-puntos li{padding:12px 0 12px 32px;position:relative;color:var(--s)}
+.au ul:is(.au-listo,.au-puntos) li::before{content:"";position:absolute;left:4px;top:26px;width:15px;height:8px;border:solid var(--c);border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
+.au ul.au-puntos li::before{top:18px;width:13px;height:7px}
+
+/* Señal */
+.au-senal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 70px;align-items:center;padding:0 56px;overflow:hidden}
+.au-tel{justify-self:center;width:100%;max-width:330px;margin:50px 0 -40px;padding:20px 15px 74px;border-radius:44px 44px 0 0;background:radial-gradient(360px 300px at 50% 0,#1b5fd0,#04143f 75%);box-shadow:0 0 0 1px rgba(170,215,255,.35),0 0 0 9px #020a22,0 0 0 10px rgba(150,205,255,.24),0 30px 80px -10px rgba(20,110,255,.6)}
+.au-tel__hora{text-align:center;font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1;margin:26px 0 30px}
+.au-aviso{display:flex;align-items:center;gap:11px;padding:12px;border-radius:19px;background:rgba(225,240,255,.2);box-shadow:var(--luz);font-size:14px;line-height:1.3;animation:au-llega .8s .5s var(--e) both}
+.au-aviso img{border-radius:9px}
+.au-aviso div{flex:1}.au-aviso span{display:block;color:#d5e5ff}.au .au-aviso small{align-self:flex-start;margin:0;font-size:12px;color:#bcd2f3}
+@keyframes au-llega{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+.au-ficha{margin-top:11px;padding:17px;border-radius:21px;background:rgba(0,10,40,.72);box-shadow:inset 0 0 0 1px var(--b)}
+.au .au-ficha>p:first-child{display:flex;justify-content:space-between;align-items:center}
+.au-ficha>p b{font-size:19px}
+.au-ficha em{font-style:normal;font-size:12.5px;font-weight:600;color:#cfe8ff;padding:3px 9px;border-radius:8px;background:rgba(150,205,255,.18)}
+.au-ficha dl{margin:10px 0}.au-ficha dl div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--b);font-size:14px}
+.au-ficha dt{font-weight:400;color:var(--s)}.au-ficha dd{margin:0;font-weight:600;color:var(--t);font-variant-numeric:tabular-nums}
+.au .au-ficha__p{font-size:13.5px;line-height:1.45}
+.au-senal__t{padding:52px 0}
+.au .au-senal__t h3{font-size:clamp(25px,2.8vw,35px);line-height:1.15;margin-bottom:14px}
+.au .au-senal__t .au-boton{margin-top:22px}
+
+/* Pasos con avance */
+.au-pasos{padding:34px}
+.au-pasos__cab{display:flex;align-items:center;gap:22px;margin-bottom:12px}
+.au-pasos__barra{flex:1;display:flex;gap:6px}
+.au-pasos__barra i{flex:1;height:8px;border-radius:8px;background:rgba(150,205,255,.16);transition:background .5s,box-shadow .5s}
+.au-pasos__barra i.es-lleno{background:linear-gradient(90deg,#1f7bff,var(--c));box-shadow:0 0 16px rgba(53,195,255,.45)}
+.au-pasos ol{margin:0;padding:0;list-style:none}
+.au-paso{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;margin:0;padding:28px 0;border-top:1px solid var(--b)}
+.au-pasos li.au-paso:first-child{border:0}
+.au-paso__n{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;font-size:20px;color:#dff1ff;background:rgba(150,205,255,.1);box-shadow:var(--luz),inset 0 0 0 1px var(--b);transition:background .4s,box-shadow .4s}
+.au-paso__n .au-i{display:none;width:25px;height:25px;stroke-width:2.4}
+.au-paso.es-ahora .au-paso__n{background:linear-gradient(165deg,#48a5ff,#1463ff);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px -8px rgba(30,120,255,.95)}
+.au-paso.es-hecho .au-paso__n{color:#6fe3b0;background:rgba(80,220,160,.13);box-shadow:inset 0 0 0 1px rgba(111,227,176,.4)}
+.au-paso.es-hecho .au-paso__n b{display:none}.au-paso.es-hecho .au-paso__n .au-i{display:block}
+.au .au-paso h3{font-size:22px;line-height:1.25;padding-top:3px}
+.au .au-paso__c>p{margin-top:6px;max-width:62ch}
+.au-paso__pie{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:18px}
+.au-paso__pie:empty{display:none}
+.au-paso.es-ahora .au-paso__pie .au-boton{background:linear-gradient(170deg,#3f9dff,#1463ff)}
+.au .au-hecho{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 16px;border:0;border-radius:14px;font-size:15.5px;font-weight:600;color:var(--s);background:none;box-shadow:inset 0 0 0 1px var(--b);cursor:pointer;transition:color .2s,background .2s}
+.au .au-hecho:hover{color:#fff;background:rgba(150,205,255,.1)}
+.au .au-hecho[aria-pressed=true]{color:#6fe3b0;box-shadow:inset 0 0 0 1px rgba(111,227,176,.42)}
+.au-credits{font-size:14.5px;font-weight:600;color:#8fdcff}
+.au-paso[aria-busy]{opacity:.6}
+.au p.au-paso__mini{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14.5px}
+.au-paso__mini span{width:150px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--v),rgba(150,205,255,.2) var(--v))}
+.au .au-paso__lista{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--s)}
+.au-paso__lista li{position:relative;padding-left:23px}
+.au-paso__lista li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(150,205,255,.5)}
+.au-paso__lista li.es-hecho::before{background:#6fe3b0;box-shadow:none}
+.au-caminos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.au-caminos label{position:relative;margin:0;cursor:pointer}
+.au .au-caminos input{position:absolute;opacity:0;width:1px;height:1px}
+.au-caminos span{display:block;height:100%;padding:17px 18px;border-radius:17px;font-size:14.5px;line-height:1.45;color:var(--s);background:rgba(0,10,36,.4);box-shadow:inset 0 0 0 1px var(--b);transition:background .25s,box-shadow .25s}
+.au-caminos b{display:block;margin-bottom:4px;font-size:16px;line-height:1.3}
+.au-caminos label:hover span{background:rgba(150,205,255,.1)}
+.au-caminos input:checked+span{background:rgba(40,130,255,.25);box-shadow:inset 0 0 0 1.5px var(--c)}
+.au-caminos input:focus-visible+span{outline:2px solid var(--c);outline-offset:3px}
+.au-caminos input:disabled+span{cursor:default}
+.au-pasos__entra,.au-pasos__fin{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:26px 0 2px;border-top:1px solid var(--b)}
+.au-pasos__entra p{flex:1 1 260px}
+.au .au-liga{color:#8fdcff;font-weight:600}
+.au-pasos__fin{flex-direction:column;align-items:flex-start}
+.au .au-error{margin-top:10px;color:#ffb0b0;font-size:14.5px}
+
+/* Formulario */
+.au .au-caja{padding:32px}
+.au .elementor-field-group{margin-bottom:18px;padding:0 7px}
+.au .elementor-form-fields-wrapper{margin:0 -7px -18px}
+.au .elementor-field-group>label{margin-bottom:8px;font-size:15px;font-weight:500;color:#cbdcf6}
+.au .elementor-field-group :is(input,select,textarea).elementor-field{width:100%;min-height:50px;padding:12px 15px;font-size:16px;line-height:1.45;box-shadow:none}
+.au .elementor-field-group :is(input,select,textarea).elementor-field:focus{border-color:var(--c)}
+.au .elementor-field-group ::placeholder{color:#8fa6ca;opacity:1}
+.au .elementor-field-group select option{color:#0a1a3c;background:#fff}
+.au .elementor-field-group .select-caret-down-wrapper{color:var(--c)}
+.au .elementor-message{color:#bfeeda;font-size:15.5px}.au .elementor-message-danger{color:#ffb0b0}
+
+@media(max-width:1100px){.au .au-guia,.au .au-faq{gap:36px 48px}.au-senal{padding:0 34px;gap:20px 40px}}
+@media(max-width:860px){
+  .au .au-guia,.au .au-faq,.au-sim{grid-template-columns:minmax(0,1fr)}
+  .au .au-guia__i{position:static}
+  .au-regla{grid-template-columns:minmax(0,1fr);gap:20px}.au-regla>i{transform:rotate(90deg)}
+  .au-caminos{grid-template-columns:1fr}
+  .au .au-via{grid-template-columns:1fr}.au .au-via__p{padding:0 0 28px 36px}.au .au-via__p::before{top:6px}
+  .au .au-via__p:not(:last-child)::after{left:6.5px;right:auto;top:26px;bottom:0;width:2px;height:auto;background:linear-gradient(var(--c),rgba(53,195,255,.18))}
+  .au .au-fases{grid-template-columns:1fr 1fr}.au .au-fase:nth-child(n){min-height:0;height:100%}
+  .au-senal{grid-template-columns:minmax(0,1fr);padding:0 24px}.au-tel{margin-bottom:0;padding-bottom:26px;border-radius:44px;order:2;margin:0 auto 34px}.au-senal__t{padding:32px 0 14px}
+  .au ul.au-listo{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .au .au-ancho{padding:0 16px}.au-sec{padding:40px 0}
+  .au .au-vsl{margin-top:26px}
+  .au .au-vsl{border-radius:18px;box-shadow:0 0 0 1px rgba(150,205,255,.24),0 0 0 5px rgba(120,180,255,.07),0 0 0 6px rgba(150,205,255,.13),0 30px 70px -30px rgba(20,110,255,.7)}
+  .au .au-vsl::before,.au .au-vsl__v .elementor-custom-embed-play{width:60px;height:60px;background-size:26px,auto}.au .au-vsl__v .elementor-custom-embed-play::before{width:26px;height:26px}.au .au-vsl::before{margin:-48px 0 0 -30px}
+  .au .au-vsl__e{padding:44px 14px 12px}.au .au-vsl__e p{font-size:13.5px;line-height:1.4}
+  .au .au-hero .au-acciones,.au .au-cierre .au-acciones{width:100%}.au .au-acciones .elementor-widget-button{width:100%}.au .au-acciones .elementor-button{width:100%}
+  .au .au-guia__p{padding-left:54px}.au .au-guia__p::before{width:38px;height:38px}
+  .au .au-fases{grid-template-columns:1fr}
+  .au-sim__ctrl,.au-sim__ver{padding:24px 20px}.au-cuentas{grid-template-columns:1fr 22px 1fr;gap:12px}
+  .au-topes{gap:18px}.au-fichas{gap:2px}
+  .au-tabs{padding:9px}.au-tabs [role=tabpanel]{padding:22px 12px 14px}.au .au-tabs__lista button{padding:9px 11px;font-size:14.5px}
+  .au-pasos{padding:22px 18px}.au-paso{grid-template-columns:42px minmax(0,1fr);gap:14px;padding:24px 0}.au-paso__n{width:42px;height:42px;border-radius:14px;font-size:17px}
+  .au .au-paso h3{font-size:19px}.au-caminos{margin-left:-56px}.au-paso__pie .au-boton{flex:1 1 100%}
+  .au .au-caja{padding:22px 18px}.au .au-cierre{padding:38px 18px}
+}
+@media(prefers-reduced-motion:reduce){.au *,.au *::before,.au *::after{animation:none!important;transition:none!important}}
